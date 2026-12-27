@@ -1,6 +1,18 @@
-# Website Portofolio cgraditya
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/header-dark.png">
+    <img src="docs/readme/header-light.png" alt="Header Website Portofolio cgraditya — logo monogram CG, nama cgraditya, Siswa SMA Kelas 10" width="100%">
+  </picture>
+</p>
 
-Website pribadi dan portofolio untuk **cgraditya**, siswa SMA kelas 10. Dibangun dengan [Astro](https://astro.build) (situs statis), tampilan hitam-putih bergaya editorial, dan bisa diubah isinya lewat [Pages CMS](https://pagescms.org) langsung dari ponsel atau laptop.
+<h1 align="center">Website Portofolio cgraditya</h1>
+
+<p align="center">
+  <em>Belajar, berkarya, dan bertumbuh.</em><br>
+  Website pribadi dan portofolio <strong>cgraditya</strong>, siswa SMA kelas 10.
+</p>
+
+Website ini dibangun dengan [Astro](https://astro.build) (situs statis), tampilan hitam-putih bergaya editorial, dan bisa diubah isinya lewat [Pages CMS](https://pagescms.org) langsung dari ponsel atau laptop. Header dan logo di atas otomatis mengikuti mode terang/gelap GitHub — filenya ada di `docs/readme/` (`header-light`, `header-dark`, `logo-light`, `logo-dark` dalam format PNG dan SVG).
 
 Semua halaman:
 
@@ -76,6 +88,7 @@ Perintah lain:
 ├── astro.config.mjs            # Pengaturan Astro (alamat situs, sitemap)
 ├── netlify.toml                # Pengaturan deploy Netlify
 ├── package.json                # Daftar perintah & kebutuhan proyek
+├── docs/readme/                # Banner header & logo README (versi terang & gelap)
 ├── public/                     # Favicon & gambar bagikan bawaan
 └── src/
     ├── assets/uploads/         # Semua gambar yang diunggah lewat CMS
