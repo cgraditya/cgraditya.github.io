@@ -147,7 +147,7 @@ Cara menghapus entri contoh: buka koleksinya di Pages CMS → pilih entri → to
 
 ## 4. Mengunggah ke GitHub
 
-Pages CMS dan layanan hosting (Netlify/Vercel) bekerja dari repositori GitHub, jadi kode ini perlu diunggah ke sana. Repositori yang dituju: `https://github.com/cgraditya/cgraditya.git`.
+Pages CMS dan layanan hosting (Netlify/Vercel) bekerja dari repositori GitHub, jadi kode ini perlu diunggah ke sana. Repositori yang dituju: `https://github.com/cgraditya/cgraditya.github.io.git`.
 
 ### Cara A — lewat terminal (Git)
 
@@ -158,7 +158,7 @@ git init
 git add .
 git commit -m "Website portofolio pertama"
 git branch -M main
-git remote add origin https://github.com/cgraditya/cgraditya.git
+git remote add origin https://github.com/cgraditya/cgraditya.github.io.git
 git push -u origin main
 ```
 
@@ -185,7 +185,7 @@ Kamu hanya perlu memilih **salah satu**: Netlify atau Vercel. Keduanya gratis un
 
 1. Buka [app.netlify.com](https://app.netlify.com) dan masuk (bisa memakai akun GitHub).
 2. Pilih **Add new site → Import an existing project**.
-3. Pilih **GitHub**, izinkan Netlify mengakses repositori `cgraditya/cgraditya` (atau repositori tempat kamu mengunggah proyek ini).
+3. Pilih **GitHub**, izinkan Netlify mengakses repositori `cgraditya/cgraditya.github.io` (atau repositori tempat kamu mengunggah proyek ini).
 4. Periksa pengaturan build — biasanya sudah terisi otomatis dari `netlify.toml`:
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
