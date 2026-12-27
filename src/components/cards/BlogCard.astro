@@ -3,7 +3,7 @@ import SmartImage from '../ui/SmartImage.astro';
 import Icon from '../ui/Icon.astro';
 import { formatTanggal, type Post } from '../../lib/content';
 import type { UiLabels } from '../../lib/site';
-import type { Bahasa } from '../../lib/i18n';
+import { rute, type Bahasa } from '../../lib/i18n';
 
 interface Props {
   post: Post;
@@ -16,7 +16,7 @@ interface Props {
 
 const { post, ui, readingMinutes, lang = 'id', searchText = '' } = Astro.props;
 const { data, id } = post;
-const tautan = `/blog/${id}/`;
+const tautan = `${rute(lang, 'blog')}${id}/`;
 const altGambar = data.coverAlt || data.title;
 ---
 
