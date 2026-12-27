@@ -1,0 +1,50 @@
+---
+import type { UiLabels } from '../lib/site';
+import { bahasaDariPath, rutePadanan } from '../lib/i18n';
+
+interface Props {
+  ui: UiLabels;
+}
+
+const { ui } = Astro.props;
+const path = Astro.url.pathname;
+const aktif = bahasaDariPath(path);
+const hrefId = rutePadanan(path, 'id');
+const hrefEn = rutePadanan(path, 'en');
+---
+
+<div class="lang-toggle" role="group" aria-label={ui.languageLabel}>
+  <a
+    class="lang-toggle__link"
+    href={hrefId}
+    lang="id"
+    hreflang="id"
+    title={ui.languageId}
+    aria-label={ui.languageId}
+    aria-current={aktif === 'id' ? 'true' : undefined}
+    data-set-bahasa="id">ID</a
+  >
+  <a
+    class="lang-toggle__link"
+    href={hrefEn}
+    lang="en"
+    hreflang="en"
+    title={ui.languageEn}
+    aria-label={ui.languageEn}
+    aria-current={aktif === 'en' ? 'true' : undefined}
+    data-set-bahasa="en">EN</a
+  >
+</div>
+
+<script is:inline>
+  (function () {
+    var tautan = document.querySelectorAll('[data-set-bahasa]');
+    for (var i = 0; i < tautan.length; i++) {
+      tautan[i].addEventListener('click', function () {
+        try {
+          localStorage.setItem('bahasa', this.getAttribute('data-set-bahasa') || 'id');
+        } catch (e) {}
+      });
+    }
+  })();
+</script>

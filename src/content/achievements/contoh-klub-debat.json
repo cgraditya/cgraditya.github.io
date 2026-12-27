@@ -6,5 +6,11 @@
   "year": 2024,
   "summary": "CONTOH — Sengaja tanpa gambar agar Anda bisa melihat tampilan placeholder saat foto kosong.",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - Active Member of the English Debate Club",
+    "rank": "Active Member",
+    "organizer": "Sample Nusantara High School (SAMPLE)",
+    "summary": "SAMPLE - Intentionally has no image so you can see how the placeholder looks when a photo is empty."
+  }
 }

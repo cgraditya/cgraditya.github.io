@@ -5,8 +5,22 @@
   "imageAlt": "Ilustrasi tampilan halaman portofolio di dalam jendela peramban (CONTOH)",
   "url": "https://cgraditya.github.io",
   "repoUrl": "https://github.com/cgraditya/cgraditya.github.io",
-  "tags": ["Astro", "TypeScript", "CSS"],
+  "tags": [
+    "Astro",
+    "TypeScript",
+    "CSS"
+  ],
   "year": 2026,
   "featured": true,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - Personal Portfolio Website",
+    "description": "SAMPLE - The site you are looking at: a static portfolio with light/dark mode, a blog, a certificate gallery, and content management through Pages CMS.",
+    "imageAlt": "Illustration of a portfolio page inside a browser window (SAMPLE)",
+    "tags": [
+      "Astro",
+      "TypeScript",
+      "CSS"
+    ]
+  }
 }

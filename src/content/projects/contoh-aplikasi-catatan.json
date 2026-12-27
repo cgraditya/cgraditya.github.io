@@ -4,8 +4,22 @@
   "image": "../../assets/uploads/contoh-proyek-2.jpg",
   "imageAlt": "Ilustrasi antarmuka aplikasi catatan berwarna biru dan kuning (CONTOH)",
   "url": "https://example.com/proyek/contoh-catatan",
-  "tags": ["JavaScript", "LocalStorage", "UI"],
+  "tags": [
+    "JavaScript",
+    "LocalStorage",
+    "UI"
+  ],
   "year": 2026,
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - Simple Study Notes App",
+    "description": "SAMPLE - An experiment building a notes list with add, mark-as-done, and local browser storage features.",
+    "imageAlt": "Illustration of a blue and yellow notes app interface (SAMPLE)",
+    "tags": [
+      "JavaScript",
+      "LocalStorage",
+      "UI"
+    ]
+  }
 }

@@ -7,5 +7,10 @@
   "credentialId": "CONTOH-UI-2026-014",
   "verifyUrl": "https://example.com/verifikasi/contoh-ui-2026-014",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - Introduction to UI Design Certificate",
+    "issuer": "Sample Online Class (SAMPLE)",
+    "imageAlt": "Illustration of a sample purple certificate with a gold medal (SAMPLE)"
+  }
 }

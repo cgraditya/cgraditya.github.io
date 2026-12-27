@@ -4,8 +4,22 @@
   "image": "../../assets/uploads/contoh-proyek-3.jpg",
   "imageAlt": "Ilustrasi tiga poster berwarna di atas dinding krem (CONTOH)",
   "url": "https://example.com/proyek/contoh-poster",
-  "tags": ["Desain", "Figma", "Tipografi"],
+  "tags": [
+    "Desain",
+    "Figma",
+    "Tipografi"
+  ],
   "year": 2025,
   "featured": true,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - School Campaign Digital Poster Series",
+    "description": "SAMPLE - Three posters about reading habits, made to practice visual hierarchy, typography, and color.",
+    "imageAlt": "Illustration of three colorful posters on a cream wall (SAMPLE)",
+    "tags": [
+      "Design",
+      "Figma",
+      "Typography"
+    ]
+  }
 }

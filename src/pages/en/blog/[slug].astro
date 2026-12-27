@@ -1,0 +1,15 @@
+---
+import BlogPostView from '../../../views/BlogPostView.astro';
+import { getBlogPosts } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  const posts = await getBlogPosts({ includeDrafts: import.meta.env.DEV, lang: 'en' });
+  return posts.map((post) => ({
+    params: { slug: post.id },
+  }));
+}
+
+const { slug } = Astro.params;
+---
+
+<BlogPostView slug={slug!} lang="en" />

@@ -1,7 +1,9 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import LanguageToggle from './LanguageToggle.astro';
 import Icon from './ui/Icon.astro';
 import type { Settings } from '../lib/site';
+import { bahasaDariUrl, rute } from '../lib/i18n';
 
 interface Props {
   settings: Settings;
@@ -9,6 +11,7 @@ interface Props {
 
 const { settings } = Astro.props;
 const { ui, menu } = settings;
+const lang = bahasaDariUrl(Astro.url);
 
 const sekarang = (Astro.url.pathname.replace(/\/+$/, '') || '/').toLowerCase();
 
@@ -21,7 +24,7 @@ function linkAktif(href: string) {
 
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
-    <a class="brand" href="/">
+    <a class="brand" href={rute(lang, 'home')}>
       <span class="brand__mark" aria-hidden="true">{settings.monogram}</span>
       <span class="brand__name">{settings.name}</span>
     </a>
@@ -45,6 +48,7 @@ function linkAktif(href: string) {
     </nav>
 
     <div class="site-header__actions">
+      <LanguageToggle ui={ui} />
       <ThemeToggle ui={ui} />
       <button
         type="button"

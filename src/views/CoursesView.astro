@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import CourseCard from '../components/cards/CourseCard.astro';
+import { getCourses } from '../lib/content';
+import { getHalaman, getSettings } from '../lib/site';
+import type { Bahasa } from '../lib/i18n';
+
+interface Props {
+  lang?: Bahasa;
+}
+
+const { lang = 'id' } = Astro.props;
+const [settings, halaman, items] = await Promise.all([
+  getSettings(lang),
+  getHalaman(lang),
+  getCourses(lang),
+]);
+const { ui } = settings;
+const hal = halaman.kursus;
+---
+
+<BaseLayout title={hal.eyebrow} description={hal.description}>
+  <PageHeader eyebrow={hal.eyebrow} title={hal.title} lead={hal.description} />
+
+  <section class="section section--after-header" aria-label={hal.eyebrow}>
+    <div class="container">
+      {
+        items.length === 0 ? (
+          <EmptyState title={hal.eyebrow} message={ui.emptyDefault} icon="award" />
+        ) : (
+          <div class="grid-2">
+            {items.map((course, index) => (
+              <CourseCard course={course} ui={ui} index={index} lang={lang} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

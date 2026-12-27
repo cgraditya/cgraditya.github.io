@@ -1,0 +1,76 @@
+{
+  "eyebrow": "About me",
+  "title": "From curiosity to a habit of learning.",
+  "lead": "Hello! I'm cgraditya, a 10th grade high school student who believes small, consistent work is more valuable than a big plan that never starts. (SAMPLE — replace with your own words.)",
+  "story": {
+    "eyebrow": "My story",
+    "title": "A journey that is still long.",
+    "paragraphs": [
+      "This text is a sample (SAMPLE). Replace it with your real story: when you first became interested in this field, what made you curious, and how you usually learn.",
+      "You can also describe your learning habits, the project you are working on, or what you want to learn next. It does not need to be long — what matters is that it is honest and true to your experience.",
+      "Every paragraph in this section can be edited, added, or removed in Pages CMS under the About page (English version)."
+    ],
+    "photo": "../../../assets/uploads/contoh-foto-tentang.jpg",
+    "photoAlt": "Colorful illustration of a study desk (SAMPLE)",
+    "photoCaption": "Illustration (SAMPLE). Replace it with your own photo."
+  },
+  "interests": {
+    "eyebrow": "Interests & goals",
+    "title": "Things I'm currently chasing.",
+    "items": [
+      {
+        "title": "Design",
+        "description": "SAMPLE — interested in looks that are simple, neat, and easy to use."
+      },
+      {
+        "title": "Programming",
+        "description": "SAMPLE — learning to build websites and understand how code works."
+      },
+      {
+        "title": "Business",
+        "description": "SAMPLE — curious about how an idea can benefit other people."
+      }
+    ]
+  },
+  "skills": {
+    "eyebrow": "Skills",
+    "title": "What I'm learning.",
+    "description": "This list is SAMPLE. Adjust it to match your real abilities.",
+    "groups": [
+      {
+        "category": "Design",
+        "items": ["Typography basics", "Layout & grid", "Figma (basics)"]
+      },
+      {
+        "category": "Programming",
+        "items": ["HTML & CSS", "JavaScript (basics)", "Astro (basics)"]
+      },
+      {
+        "category": "Other",
+        "items": ["Note-taking", "Presentations", "English (learning)"]
+      }
+    ]
+  },
+  "timeline": {
+    "eyebrow": "Timeline",
+    "title": "Marks along the journey.",
+    "description": "All moments below are SAMPLE — replace them with real experience or remove them if you don't have any yet.",
+    "items": [
+      {
+        "period": "2026 — Present",
+        "title": "10th grade high school (SAMPLE)",
+        "description": "Started documenting my learning process on this personal website."
+      },
+      {
+        "period": "2025",
+        "title": "Started learning design & web (SAMPLE)",
+        "description": "Tried making my first work and got to know the basics of HTML, CSS, and design."
+      },
+      {
+        "period": "2024",
+        "title": "Graduated junior high school (SAMPLE)",
+        "description": "A graduation moment and the start of my journey in senior high school."
+      }
+    ]
+  }
+}

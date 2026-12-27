@@ -4,9 +4,23 @@
   "status": "completed",
   "startDate": "2025-08-05",
   "endDate": "2025-09-20",
-  "skills": ["Menulis", "Editing", "Storytelling"],
+  "skills": [
+    "Menulis",
+    "Editing",
+    "Storytelling"
+  ],
   "description": "CONTOH — Latihan menulis cerita pendek, menyunting tulisan sendiri, dan menyampaikan ide dengan jelas.",
   "url": "https://example.com/kursus/contoh-menulis",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "name": "SAMPLE - Creative Writing for Students",
+    "platform": "Sample Literacy Space",
+    "skills": [
+      "Writing",
+      "Editing",
+      "Storytelling"
+    ],
+    "description": "SAMPLE - Practice writing short stories, editing your own work, and communicating ideas clearly."
+  }
 }

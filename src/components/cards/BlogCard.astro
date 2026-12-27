@@ -3,16 +3,18 @@ import SmartImage from '../ui/SmartImage.astro';
 import Icon from '../ui/Icon.astro';
 import { formatTanggal, type Post } from '../../lib/content';
 import type { UiLabels } from '../../lib/site';
+import type { Bahasa } from '../../lib/i18n';
 
 interface Props {
   post: Post;
   ui: UiLabels;
   readingMinutes: number;
+  lang?: Bahasa;
   /** Teks yang sudah dinormalisasi ke huruf kecil untuk fitur pencarian. */
   searchText?: string;
 }
 
-const { post, ui, readingMinutes, searchText = '' } = Astro.props;
+const { post, ui, readingMinutes, lang = 'id', searchText = '' } = Astro.props;
 const { data, id } = post;
 const tautan = `/blog/${id}/`;
 const altGambar = data.coverAlt || data.title;
@@ -66,7 +68,7 @@ const altGambar = data.coverAlt || data.title;
 
     <div class="card__footer">
       <p class="card__meta">
-        <span>{formatTanggal(data.pubDate)}</span>
+        <span>{formatTanggal(data.pubDate, lang)}</span>
         <span aria-hidden="true">/</span>
         <span>{readingMinutes} {ui.minRead}</span>
       </p>

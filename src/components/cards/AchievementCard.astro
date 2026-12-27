@@ -1,7 +1,7 @@
 ---
 import SmartImage from '../ui/SmartImage.astro';
 import type { Achievement } from '../../lib/content';
-import type { UiLabels } from '../../lib/site';
+import { labelLevel, type UiLabels } from '../../lib/site';
 
 interface Props {
   achievement: Achievement;
@@ -34,7 +34,7 @@ const altGambar = data.imageAlt || data.title;
       <p class="card__meta">
         <span><span class="sr-only">{ui.year}: </span>{data.year}</span>
         <span aria-hidden="true">/</span>
-        <span><span class="sr-only">{ui.level}: </span>{data.level}</span>
+        <span><span class="sr-only">{ui.level}: </span>{labelLevel(ui, data.level)}</span>
       </p>
       <div class="card__badges">
         {data.draft && <span class="badge badge--draft">{ui.draft}</span>}

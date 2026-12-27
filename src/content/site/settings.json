@@ -3,7 +3,7 @@
   "monogram": "CG",
   "handle": "@cgraditya",
   "role": "Siswa SMA Kelas 10",
-  "url": "https://cgraditya.github.io",
+  "url": "https://cgraditya.vercel.app",
   "email": "cgraditya@gmail.com",
   "repoUrl": "https://github.com/cgraditya/cgraditya.github.io",
   "seo": {
@@ -67,6 +67,16 @@
     "emptyImage": "Gambar belum tersedia",
     "themeToDark": "Ganti ke mode gelap",
     "themeToLight": "Ganti ke mode terang",
+    "languageLabel": "Pilih bahasa",
+    "languageId": "Bahasa Indonesia",
+    "languageEn": "English",
+    "levelLabels": {
+      "Sekolah": "Sekolah",
+      "Kota/Kabupaten": "Kota/Kabupaten",
+      "Provinsi": "Provinsi",
+      "Nasional": "Nasional",
+      "Internasional": "Internasional"
+    },
     "readMore": "Baca selengkapnya",
     "backToBlog": "Kembali ke daftar artikel",
     "backToHome": "Kembali ke beranda",

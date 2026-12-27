@@ -1,0 +1,27 @@
+{
+  "prestasi": {
+    "eyebrow": "Achievements",
+    "title": "Proof of the learning process.",
+    "description": "A collection of achievements I have documented. All data on this page is still SAMPLE — replace or remove it in Pages CMS."
+  },
+  "sertifikat": {
+    "eyebrow": "Certificates",
+    "title": "Documented signs of learning.",
+    "description": "A gallery of certificates and course completion records. Click an image to enlarge it. All data on this page is still SAMPLE."
+  },
+  "kursus": {
+    "eyebrow": "Courses",
+    "title": "What I'm learning and have learned.",
+    "description": "A record of courses I have taken, complete with status and the skills learned. All data on this page is still SAMPLE."
+  },
+  "proyek": {
+    "eyebrow": "Projects",
+    "title": "Things I have built.",
+    "description": "Experiments, assignments, and personal projects that helped me learn. All data on this page is still SAMPLE."
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Notes from the learning journey.",
+    "description": "Short writings about the learning process, experiences, and plans. All posts on this page are still SAMPLE."
+  }
+}

@@ -4,6 +4,7 @@ import '@fontsource-variable/space-grotesk/index.css';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import { judulHalaman, urlAbsolut, type Settings } from '../lib/site';
+import { bahasaDariUrl, ogLocaleUntuk, pasanganRute } from '../lib/i18n';
 
 interface Props {
   settings: Settings;
@@ -31,10 +32,18 @@ const {
   jsonLd,
 } = Astro.props;
 
+const bahasa = bahasaDariUrl(Astro.url);
+const ogLocale = ogLocaleUntuk(bahasa);
 const judul = title ? judulHalaman(settings.seo.titleTemplate, title) : settings.seo.defaultTitle;
 
 // URL kanonik selalu memakai alamat resmi dari Pengaturan Situs.
 const kanonik = urlAbsolut(settings.url, Astro.url.pathname);
+
+// Alamat padanan di bahasa lain untuk hreflang.
+const padanan = pasanganRute(Astro.url.pathname);
+const alamatId = urlAbsolut(settings.url, padanan.id);
+const alamatEn = urlAbsolut(settings.url, padanan.en);
+const rssHref = bahasa === 'en' ? '/en/rss.xml' : '/rss.xml';
 
 let gambarMentah = settings.seo.ogImage || '/og-default.jpg';
 if (image && typeof image !== 'string') {
@@ -52,12 +61,13 @@ const jsonLdTeks = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<!-- Pasang tema sebelum halaman dilukis supaya tidak ada kilatan warna. -->
+<!-- Pasang tema & bahasa pilihan sebelum halaman dilukis supaya tidak ada kilatan. -->
 <script is:inline>
   (function () {
     var root = document.documentElement;
     root.classList.remove('no-js');
     root.classList.add('js');
+
     var tema = null;
     try {
       tema = localStorage.getItem('tema');
@@ -69,6 +79,39 @@ const jsonLdTeks = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
           : 'light';
     }
     root.dataset.theme = tema;
+
+    // Bila pengunjung pernah memilih English, arahkan halaman Indonesia ke /en/.
+    var bahasa = null;
+    try {
+      bahasa = localStorage.getItem('bahasa');
+    } catch (e) {}
+    if (bahasa === 'en') {
+      var p = location.pathname;
+      if (p !== '/en' && p.indexOf('/en/') !== 0) {
+        var rapi = function (x) {
+          if (!x) x = '/';
+          if (x.charAt(0) !== '/') x = '/' + x;
+          x = x.replace(/\/index\.html$/i, '/');
+          if (x !== '/' && x.charAt(x.length - 1) !== '/' && !/\.[a-z0-9]+$/i.test(x)) x += '/';
+          return x;
+        };
+        var peta = {
+          '/': '/en/',
+          '/tentang/': '/en/about/',
+          '/prestasi/': '/en/achievements/',
+          '/sertifikat/': '/en/certificates/',
+          '/kursus/': '/en/courses/',
+          '/proyek/': '/en/projects/',
+          '/blog/': '/en/blog/',
+          '/kontak/': '/en/contact/',
+        };
+        var q = rapi(p);
+        var tujuan = peta[q];
+        var artikel = q.match(/^\/blog\/([^/]+)\/$/);
+        if (!tujuan && artikel) tujuan = '/en/blog/' + artikel[1] + '/';
+        if (tujuan) location.replace(tujuan + location.search + location.hash);
+      }
+    }
   })();
 </script>
 
@@ -76,7 +119,16 @@ const jsonLdTeks = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 <meta name="description" content={description} />
 <meta name="author" content={settings.name} />
 <meta name="generator" content={Astro.generator} />
-{!noindex && <link rel="canonical" href={kanonik} />}
+{
+  !noindex && (
+    <>
+      <link rel="canonical" href={kanonik} />
+      <link rel="alternate" hreflang="id" href={alamatId} />
+      <link rel="alternate" hreflang="en" href={alamatEn} />
+      <link rel="alternate" hreflang="x-default" href={alamatId} />
+    </>
+  )
+}
 
 {
   noindex ? (
@@ -92,13 +144,14 @@ const jsonLdTeks = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="alternate" type="application/rss+xml" title={`${settings.name} — Blog`} href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${settings.name} — Blog`} href={rssHref} />
 <link rel="sitemap" type="application/xml" title="Sitemap" href={urlAbsolut(settings.url, '/sitemap-index.xml')} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={settings.name} />
-<meta property="og:locale" content="id_ID" />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={bahasa === 'en' ? 'id_ID' : 'en_US'} />
 <meta property="og:title" content={judul} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={kanonik} />

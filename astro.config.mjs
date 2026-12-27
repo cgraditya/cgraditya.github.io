@@ -8,7 +8,7 @@ import sitemap from '@astrojs/sitemap';
  * Jadi Anda cukup mengganti alamat domain di satu tempat, lalu build ulang.
  */
 function bacaUrlSitus() {
-  const cadangan = 'https://cgraditya.github.io';
+  const cadangan = 'https://cgraditya.vercel.app';
   try {
     const file = new URL('./src/content/site/settings.json', import.meta.url);
     const data = JSON.parse(readFileSync(file, 'utf8'));

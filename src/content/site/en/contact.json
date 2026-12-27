@@ -1,0 +1,14 @@
+{
+  "eyebrow": "Contact",
+  "title": "Let's connect.",
+  "lead": "Have a question, a collaboration offer, or just want to say hello? Send an email or find me on social media. (This text is SAMPLE — make it sound like you.)",
+  "emailLabel": "Send email",
+  "emailNote": "I usually reply within a few days. (SAMPLE)",
+  "socialTitle": "Social media",
+  "socialDescription": "Follow my learning journey on these platforms.",
+  "directTitle": "Direct email",
+  "copyLabel": "Copy email address",
+  "copiedLabel": "Email address copied.",
+  "copyErrorLabel": "Couldn't copy automatically. Please copy it manually.",
+  "privacyNote": "For safety, I do not list my home address, phone number, or student ID number."
+}

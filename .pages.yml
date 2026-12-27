@@ -52,7 +52,7 @@ content:
             label: Alamat website
             type: string
             required: true
-            description: Alamat lengkap tanpa garis miring di akhir, misalnya https://cgraditya.github.io. Dipakai untuk canonical, sitemap, dan RSS.
+            description: Alamat lengkap tanpa garis miring di akhir, misalnya https://cgraditya.vercel.app. Dipakai untuk canonical, sitemap, dan RSS.
           - name: email
             label: Alamat email
             type: string
@@ -68,7 +68,7 @@ content:
             collapsible:
               collapsed: true
               summary: Judul, deskripsi, dan gambar bawaan
-            fields:
+            fields: &fieldSeo
               - name: titleTemplate
                 label: Pola judul tab peramban
                 type: string
@@ -93,7 +93,7 @@ content:
             type: object
             list: true
             description: Urutan menu di header dan footer. Tambah atau hapus item sesuai kebutuhan.
-            fields:
+            fields: &fieldMenu
               - name: label
                 label: Nama menu
                 type: string
@@ -139,7 +139,7 @@ content:
             collapsible:
               collapsed: true
               summary: Tagline dan teks kaki halaman
-            fields:
+            fields: &fieldFooter
               - { name: tagline, label: Tagline footer, type: text }
               - { name: navTitle, label: Judul kolom menu, type: string }
               - { name: socialTitle, label: Judul kolom sosial, type: string }
@@ -151,7 +151,7 @@ content:
             collapsible:
               collapsed: true
               summary: Label tombol, filter, pencarian, dan pesan
-            fields:
+            fields: &fieldUi
               - { name: skipToContent, label: Tautan lompat ke konten, type: string }
               - { name: mainNav, label: Label navigasi utama, type: string }
               - { name: mobileNav, label: Label menu seluler, type: string }
@@ -162,6 +162,20 @@ content:
               - { name: emptyImage, label: Teks saat gambar kosong, type: string }
               - { name: themeToDark, label: Tombol ganti ke mode gelap, type: string }
               - { name: themeToLight, label: Tombol ganti ke mode terang, type: string }
+              - { name: languageLabel, label: Label grup tombol bahasa, type: string }
+              - { name: languageId, label: Nama bahasa Indonesia, type: string }
+              - { name: languageEn, label: Nama bahasa Inggris, type: string }
+              - name: levelLabels
+                label: Nama tingkat prestasi
+                type: object
+                collapsible: { collapsed: true, summary: Terjemahan tingkat prestasi }
+                description: Di versi Inggris, ubah misalnya Sekolah menjadi School.
+                fields:
+                  - { name: Sekolah, label: Sekolah, type: string }
+                  - { name: Kota/Kabupaten, label: Kota/Kabupaten, type: string }
+                  - { name: Provinsi, label: Provinsi, type: string }
+                  - { name: Nasional, label: Nasional, type: string }
+                  - { name: Internasional, label: Internasional, type: string }
               - { name: readMore, label: Teks baca selengkapnya, type: string }
               - { name: backToBlog, label: Tautan kembali ke blog, type: string }
               - { name: backToHome, label: Tautan kembali ke beranda, type: string }
@@ -213,11 +227,42 @@ content:
               - { name: noSearchResult, label: Pesan pencarian kosong, type: text }
               - { name: resetSearch, label: Tombol hapus pencarian, type: string }
 
+      - name: site_en
+        label: English (versi Inggris) - Identitas & Teks
+        type: file
+        path: src/content/site/en/settings.json
+        fields:
+          - name: role
+            label: Peran / status singkat (English)
+            type: string
+            description: 'Contoh: 10th Grade High School Student.'
+          - name: seo
+            label: SEO & Media Sosial (English)
+            type: object
+            collapsible: { collapsed: true, summary: Judul, deskripsi, dan gambar bawaan }
+            fields: *fieldSeo
+          - name: menu
+            label: Menu navigasi (English)
+            type: object
+            list: true
+            description: 'Gunakan alamat /en/..., misalnya /en/ untuk beranda atau /en/blog/ untuk blog.'
+            fields: *fieldMenu
+          - name: footer
+            label: Footer (English)
+            type: object
+            collapsible: { collapsed: true, summary: Tagline dan teks kaki halaman }
+            fields: *fieldFooter
+          - name: ui
+            label: Teks antarmuka (English)
+            type: object
+            collapsible: { collapsed: true, summary: Label tombol, filter, pencarian, dan pesan }
+            fields: *fieldUi
+
       - name: home
         label: Beranda
         type: file
         path: src/content/site/home.json
-        fields:
+        fields: &fieldHome
           - name: hero
             label: Bagian pembuka (hero)
             type: object
@@ -297,11 +342,17 @@ content:
               - { name: description, label: Deskripsi, type: text }
               - { name: linkLabel, label: Teks tautan, type: string, description: Tautan selalu menuju halaman Blog. }
 
+      - name: home_en
+        label: Beranda (English)
+        type: file
+        path: src/content/site/en/home.json
+        fields: *fieldHome
+
       - name: about
         label: Halaman Tentang
         type: file
         path: src/content/site/about.json
-        fields:
+        fields: &fieldAbout
           - { name: eyebrow, label: Teks kecil di atas judul, type: string }
           - { name: title, label: Judul halaman, type: string, required: true }
           - { name: lead, label: Paragraf pembuka, type: text }
@@ -376,11 +427,17 @@ content:
                   - { name: title, label: Judul momen, type: string, required: true }
                   - { name: description, label: Cerita singkat, type: text }
 
+      - name: about_en
+        label: Halaman Tentang (English)
+        type: file
+        path: src/content/site/en/about.json
+        fields: *fieldAbout
+
       - name: contact
         label: Halaman Kontak
         type: file
         path: src/content/site/contact.json
-        fields:
+        fields: &fieldContact
           - { name: eyebrow, label: Teks kecil di atas judul, type: string }
           - { name: title, label: Judul halaman, type: string, required: true }
           - { name: lead, label: Paragraf pembuka, type: text }
@@ -394,11 +451,17 @@ content:
           - { name: copyErrorLabel, label: Pesan gagal menyalin email, type: text }
           - { name: privacyNote, label: Catatan privasi, type: text }
 
+      - name: contact_en
+        label: Halaman Kontak (English)
+        type: file
+        path: src/content/site/en/contact.json
+        fields: *fieldContact
+
       - name: halaman
         label: Judul Halaman Daftar
         type: file
         path: src/content/site/pages.json
-        fields:
+        fields: &fieldHalamanList
           - name: prestasi
             label: Halaman Prestasi
             type: object
@@ -428,17 +491,29 @@ content:
             collapsible: { collapsed: true, summary: '{title}' }
             fields: *fieldHalaman
 
+      - name: halaman_en
+        label: Judul Halaman Daftar (English)
+        type: file
+        path: src/content/site/en/pages.json
+        fields: *fieldHalamanList
+
       - name: notfound
         label: Halaman 404
         type: file
         path: src/content/site/notfound.json
-        fields:
+        fields: &fieldNotfound
           - { name: eyebrow, label: Teks kecil di atas angka, type: string }
           - { name: code, label: Angka besar, type: string, description: Biasanya 404. }
           - { name: title, label: Judul, type: string, required: true }
           - { name: description, label: Penjelasan, type: text }
           - { name: primaryLabel, label: Teks tombol utama, type: string }
           - { name: secondaryLabel, label: Teks tombol kedua, type: string }
+
+      - name: notfound_en
+        label: Halaman 404 (English)
+        type: file
+        path: src/content/site/en/notfound.json
+        fields: *fieldNotfound
 
   # ------------------------------------------------------------------------
   # KONTEN PORTOFOLIO (satu file per entri)
@@ -495,6 +570,19 @@ content:
             type: boolean
             default: false
             description: Saat aktif, prestasi ini tidak tampil di website hasil build.
+          - name: en
+            label: Terjemahan English (opsional)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Isi bila ingin teks berbeda di versi Inggris (/en/)
+            description: Kolom yang dikosongkan otomatis memakai teks Indonesia.
+            fields:
+              - { name: title, label: Title (English), type: string }
+              - { name: rank, label: Rank / award (English), type: string }
+              - { name: organizer, label: Organizer (English), type: string }
+              - { name: imageAlt, label: Image description / alt (English), type: string }
+              - { name: summary, label: Summary (English), type: text }
 
       - name: certificates
         label: Sertifikat
@@ -541,6 +629,17 @@ content:
             label: Draft (sembunyikan dari website)
             type: boolean
             default: false
+          - name: en
+            label: Terjemahan English (opsional)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Isi bila ingin teks berbeda di versi Inggris (/en/)
+            description: Kolom yang dikosongkan otomatis memakai teks Indonesia.
+            fields:
+              - { name: title, label: Title (English), type: string }
+              - { name: issuer, label: Issuer (English), type: string }
+              - { name: imageAlt, label: Image description / alt (English), type: string }
 
       - name: courses
         label: Kursus
@@ -599,6 +698,21 @@ content:
             label: Draft (sembunyikan dari website)
             type: boolean
             default: false
+          - name: en
+            label: Terjemahan English (opsional)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Isi bila ingin teks berbeda di versi Inggris (/en/)
+            description: Kolom yang dikosongkan otomatis memakai teks Indonesia.
+            fields:
+              - { name: name, label: Course name (English), type: string }
+              - { name: platform, label: Platform / organizer (English), type: string }
+              - { name: description, label: Short description (English), type: text }
+              - name: skills
+                label: Skills (English)
+                type: string
+                list: true
 
       - name: projects
         label: Proyek
@@ -647,6 +761,21 @@ content:
             label: Draft (sembunyikan dari website)
             type: boolean
             default: false
+          - name: en
+            label: Terjemahan English (opsional)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Isi bila ingin teks berbeda di versi Inggris (/en/)
+            description: Kolom yang dikosongkan otomatis memakai teks Indonesia.
+            fields:
+              - { name: title, label: Project title (English), type: string }
+              - { name: description, label: Description (English), type: text }
+              - { name: imageAlt, label: Image description / alt (English), type: string }
+              - name: tags
+                label: Technologies used (English)
+                type: string
+                list: true
 
       - name: blog
         label: Blog
@@ -661,7 +790,7 @@ content:
           default:
             sort: pubDate
             order: desc
-        fields:
+        fields: &fieldBlog
           - name: title
             label: Judul artikel
             type: string
@@ -716,3 +845,19 @@ content:
             label: Isi artikel
             type: rich-text
             description: Tulis artikel di sini. Gunakan tombol gambar di editor untuk menyisipkan gambar dari media.
+
+      - name: blog_en
+        label: Blog (English)
+        type: collection
+        path: src/content/blog-en
+        filename: '{primary}.md'
+        description: Artikel versi Inggris. Samakan nama file dengan artikel Indonesia di folder blog agar keduanya terhubung di tombol bahasa.
+        view:
+          fields: [title, pubDate, category, tags, featured, draft]
+          primary: title
+          sort: [title, pubDate, category]
+          search: [title, description, category, tags]
+          default:
+            sort: pubDate
+            order: desc
+        fields: *fieldBlog

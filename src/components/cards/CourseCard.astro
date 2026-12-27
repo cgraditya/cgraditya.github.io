@@ -2,19 +2,21 @@
 import Icon from '../ui/Icon.astro';
 import { formatBulanTahun, isHttpUrl, type Course } from '../../lib/content';
 import type { UiLabels } from '../../lib/site';
+import type { Bahasa } from '../../lib/i18n';
 
 interface Props {
   course: Course;
   ui: UiLabels;
   index: number;
+  lang?: Bahasa;
 }
 
-const { course, ui, index } = Astro.props;
+const { course, ui, index, lang = 'id' } = Astro.props;
 const { data } = course;
 
 const sedangBerjalan = data.status === 'ongoing';
-const mulai = formatBulanTahun(data.startDate);
-const selesai = data.endDate ? formatBulanTahun(data.endDate) : '';
+const mulai = formatBulanTahun(data.startDate, lang);
+const selesai = data.endDate ? formatBulanTahun(data.endDate, lang) : '';
 const periode = sedangBerjalan ? `${mulai} — ${ui.present}` : selesai ? `${mulai} — ${selesai}` : mulai;
 const labelStatus = sedangBerjalan ? ui.courseOngoing : ui.courseCompleted;
 const nomor = String(index + 1).padStart(2, '0');

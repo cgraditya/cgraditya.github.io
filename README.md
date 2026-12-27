@@ -12,26 +12,27 @@
   Website pribadi dan portofolio <strong>cgraditya</strong>, siswa SMA kelas 10.
 </p>
 
-Website ini dibangun dengan [Astro](https://astro.build) (situs statis), tampilan hitam-putih bergaya editorial, dan bisa diubah isinya lewat [Pages CMS](https://pagescms.org) langsung dari ponsel atau laptop. Header dan logo di atas otomatis mengikuti mode terang/gelap GitHub — filenya ada di `docs/readme/` (`header-light`, `header-dark`, `logo-light`, `logo-dark` dalam format PNG dan SVG).
+Website ini dibangun dengan [Astro](https://astro.build) (situs statis), tampilan hitam-putih bergaya editorial, dan bisa diubah isinya lewat [Pages CMS](https://pagescms.org) langsung dari ponsel atau laptop. Website tersedia dalam **dua bahasa**: Indonesia di alamat utama dan English di awalan `/en/`, diganti lewat tombol `ID | EN` di header. Header dan logo di atas otomatis mengikuti mode terang/gelap GitHub — filenya ada di `docs/readme/` (`header-light`, `header-dark`, `logo-light`, `logo-dark` dalam format PNG dan SVG).
 
 Semua halaman:
 
-| Halaman | Alamat | Isi |
-| --- | --- | --- |
-| Beranda | `/` | Foto, nama, tagline, tombol, tentang singkat, 3 prestasi unggulan, 3 artikel terbaru |
-| Tentang | `/tentang/` | Cerita diri, minat & cita-cita, skill, timeline |
-| Prestasi | `/prestasi/` | Daftar prestasi dengan filter tahun dan tingkat |
-| Sertifikat | `/sertifikat/` | Galeri sertifikat, klik untuk memperbesar, tautan verifikasi |
-| Kursus | `/kursus/` | Kursus yang sedang diikuti dan yang sudah selesai |
-| Proyek | `/proyek/` | Karya dengan gambar, deskripsi, teknologi, dan tautan |
-| Blog | `/blog/` | Daftar artikel dengan pencarian + filter kategori/tag, dan halaman baca |
-| Kontak | `/kontak/` | Email (kirim & salin) dan media sosial |
-| 404 | `/404.html` | Halaman saat alamat tidak ditemukan |
+| Halaman | Alamat Indonesia | Alamat English | Isi |
+| --- | --- | --- | --- |
+| Beranda | `/` | `/en/` | Foto, nama, tagline, tombol, tentang singkat, 3 prestasi unggulan, 3 artikel terbaru |
+| Tentang | `/tentang/` | `/en/about/` | Cerita diri, minat & cita-cita, skill, timeline |
+| Prestasi | `/prestasi/` | `/en/achievements/` | Daftar prestasi dengan filter tahun dan tingkat |
+| Sertifikat | `/sertifikat/` | `/en/certificates/` | Galeri sertifikat, klik untuk memperbesar, tautan verifikasi |
+| Kursus | `/kursus/` | `/en/courses/` | Kursus yang sedang diikuti dan yang sudah selesai |
+| Proyek | `/proyek/` | `/en/projects/` | Karya dengan gambar, deskripsi, teknologi, dan tautan |
+| Blog | `/blog/` | `/en/blog/` | Daftar artikel dengan pencarian + filter kategori/tag, dan halaman baca |
+| Kontak | `/kontak/` | `/en/contact/` | Email (kirim & salin) dan media sosial |
+| 404 | `/404.html` | — | Halaman saat alamat tidak ditemukan |
 
 Fitur bawaan yang sudah aktif:
 
+- **Dua bahasa (ID & EN):** tombol `ID | EN` di header, sejajar dengan tombol tema, mengganti bahasa seluruh halaman. Pilihan tersimpan di perangkat pengunjung (`localStorage` dengan kunci `bahasa`). Halaman English punya alamat `/en/...` sendiri, `hreflang`, format tanggal, dan RSS (`/en/rss.xml`) sendiri. Kunjungan berikutnya ke alamat Indonesia otomatis diarahkan ke padanan English bila pengunjung sebelumnya memilih English.
 - Tema terang/gelap mengikuti perangkat, bisa diganti lewat tombol di pojok kanan atas, tersimpan di perangkat, tanpa kilatan warna saat halaman dibuka.
-- Sitemap (`/sitemap-index.xml`), RSS (`/rss.xml`), dan `robots.txt` dibuat otomatis.
+- Sitemap (`/sitemap-index.xml`), RSS (`/rss.xml` dan `/en/rss.xml`), dan `robots.txt` dibuat otomatis.
 - Gambar dioptimalkan otomatis (AVIF/WebP), abu-abu saat diam dan berwarna saat disentuh kursor.
 - Artikel berstatus **Draft** tidak ikut tampil di website, RSS, maupun sitemap.
 - Tampilan tetap rapi walau belum ada konten (muncul pesan "Konten belum tersedia").
@@ -94,16 +95,19 @@ Perintah lain:
     ├── assets/uploads/         # Semua gambar yang diunggah lewat CMS
     ├── components/             # Komponen tampilan (header, kartu, ikon, dll.)
     ├── content/
-    │   ├── site/               # Teks halaman (JSON): pengaturan, beranda, tentang, kontak, 404, judul halaman
+    │   ├── site/               # Teks halaman Indonesia (JSON): pengaturan, beranda, tentang, kontak, 404, judul halaman
+    │   │   └── en/             # Teks halaman English (JSON) dengan nama file yang sama
     │   ├── achievements/       # Prestasi (satu file JSON per prestasi)
     │   ├── certificates/       # Sertifikat (satu file JSON per sertifikat)
     │   ├── courses/            # Kursus (satu file JSON per kursus)
     │   ├── projects/           # Proyek (satu file JSON per proyek)
-    │   └── blog/               # Artikel blog (satu file Markdown per artikel)
+    │   ├── blog/               # Artikel blog Indonesia (satu file Markdown per artikel)
+    │   └── blog-en/            # Artikel blog English (nama file disamakan dengan versi Indonesia)
     ├── content.config.ts       # Aturan/format data tiap koleksi
     ├── layouts/                # Kerangka halaman (head, header, footer)
-    ├── lib/                    # Fungsi bantu & label
-    ├── pages/                  # Halaman website (satu file = satu alamat)
+    ├── lib/                    # Fungsi bantu & label (termasuk i18n.ts untuk peta alamat ID <-> EN)
+    ├── pages/                  # Halaman website (satu file = satu alamat); en/ berisi halaman English
+    ├── views/                  # Tampilan halaman yang dipakai bersama versi ID dan EN
     └── styles/global.css       # Semua gaya tampilan (warna, font, komponen)
 ```
 
@@ -121,6 +125,9 @@ Perintah lain:
 | Gambar | Diunggah dari kolom gambar mana pun | `src/assets/uploads/` |
 | Warna, font, jarak, gaya tombol | — | `src/styles/global.css` |
 | Menu & label navigasi | Identitas & Tampilan → **Menu navigasi** | `src/content/site/settings.json` |
+| Teks halaman versi English | Halaman & Pengaturan → menu berlabel **(English)** | `src/content/site/en/` |
+| Terjemahan English untuk Prestasi / Sertifikat / Kursus / Proyek | Konten Portofolio → entri → **Terjemahan English (opsional)** | kolom `"en"` di file JSON entri |
+| Artikel blog versi English | Konten Portofolio → **Blog (English)** | `src/content/blog-en/` |
 
 Semua teks yang tampil di website diambil dari file di `src/content/`, jadi tidak ada teks yang "terkunci" di dalam kode tampilan.
 
@@ -138,10 +145,11 @@ Saat ini website berisi **data contoh** agar tampilan bisa langsung dilihat. Dat
 - [ ] **Hapus semua entri contoh** di Prestasi, Sertifikat, Kursus, Proyek, dan Blog, lalu ganti dengan milikmu. (Halaman yang kosong akan menampilkan pesan rapi "Konten belum tersedia".)
 - [ ] File gambar contoh di `src/assets/uploads/` (nama file diawali `contoh-`) dan `public/og-default.jpg` bila ingin gambar bagikan sendiri.
 - [ ] Foto profil dan foto tentang masih berupa ilustrasi contoh — ganti dengan foto asli (atau kosongkan agar tampil kotak placeholder).
+- [ ] Semua teks versi **English** juga masih berisi contoh berlabel `SAMPLE` (di `src/content/site/en/`, kolom `en` pada entri, dan `src/content/blog-en/`). Ganti dengan terjemahanmu sendiri, atau biarkan kosong agar versi English memakai teks Indonesia.
 
 **Jaga privasi:** jangan pernah mencantumkan alamat rumah, nomor HP, tanggal lahir lengkap, atau NIS di website maupun di gambar sertifikat. Halaman Kontak sudah berisi catatan privasi untuk pengunjung.
 
-Cara menghapus entri contoh: buka koleksinya di Pages CMS → pilih entri → tombol hapus (ikon tempat sampah / menu tiga titik) → konfirmasi. Bisa juga menghapus file `contoh-*.json` / `contoh-*.md` lewat editor teks. Jangan hapus file `.gitkeep` dan jangan hapus folder koleksinya.
+Cara menghapus entri contoh: buka koleksinya di Pages CMS → pilih entri → tombol hapus (ikon tempat sampah / menu tiga titik) → konfirmasi. Bisa juga menghapus file `contoh-*.json` / `contoh-*.md` lewat editor teks. Untuk artikel blog contoh, hapus juga file pasangannya di `src/content/blog-en/` (nama file sama). Jangan hapus file `.gitkeep` dan jangan hapus folder koleksinya.
 
 ---
 
@@ -208,7 +216,7 @@ Kamu hanya perlu memilih **salah satu**: Netlify atau Vercel. Keduanya gratis un
 
 ### Setelah deploy: samakan "Alamat website"
 
-Alamat website di pengaturan dipakai untuk membuat tautan kanonik, sitemap, RSS, dan gambar bagikan. Bawaannya `https://cgraditya.github.io`. Setelah punya alamat dari Netlify/Vercel:
+Alamat website di pengaturan dipakai untuk membuat tautan kanonik, sitemap, RSS, dan gambar bagikan. Saat ini nilainya sudah diarahkan ke alamat Vercel `https://cgraditya.vercel.app`. Bila alamat hosting-mu berbeda (misalnya pindah ke Netlify atau domain sendiri):
 
 1. Buka Pages CMS → **Identitas & Tampilan**.
 2. Isi kolom **Alamat website** dengan alamat barumu, misalnya `https://cgraditya.netlify.app` (tanpa garis miring di akhir).
@@ -229,8 +237,8 @@ Bila nanti membeli domain (misalnya `cgraditya.com`):
 2. Pasang aplikasi GitHub Pages CMS pada akun **cgraditya**, dan beri izin untuk repositori proyek ini.
 3. Cari dan pilih repositori proyek ini. Pages CMS langsung membaca file `.pages.yml` di dalamnya — tidak ada pengaturan lain yang perlu diisi.
 4. Di sisi kiri akan muncul dua kelompok menu:
-   - **Halaman & Pengaturan** → *Identitas & Tampilan, Beranda, Halaman Tentang, Halaman Kontak, Judul Halaman Daftar, Halaman 404*.
-   - **Konten Portofolio** → *Prestasi, Sertifikat, Kursus, Proyek, Blog*.
+   - **Halaman & Pengaturan** → *Identitas & Tampilan, Beranda, Halaman Tentang, Halaman Kontak, Judul Halaman Daftar, Halaman 404*, ditambah versi English masing-masing (*English (versi Inggris) - Identitas & Teks, Beranda (English), Halaman Tentang (English), Halaman Kontak (English), Judul Halaman Daftar (English), Halaman 404 (English)*).
+   - **Konten Portofolio** → *Prestasi, Sertifikat, Kursus, Proyek, Blog, Blog (English)*.
 5. Klik salah satu menu, ubah isinya, lalu klik **Save**. Pages CMS menyimpan perubahan sebagai commit di GitHub, dan hosting (Netlify/Vercel) otomatis membangun ulang website dalam 1–3 menit. Muat ulang halaman website untuk melihat hasilnya.
 
 **Cara kerja singkat:**
@@ -262,7 +270,7 @@ Bila nanti membeli domain (misalnya `cgraditya.com`):
 | **Menu navigasi** | Daftar menu header & footer: nama menu + alamat tujuan (mis. `/` atau `/blog/`). Bisa ditambah, diurutkan ulang, atau dihapus |
 | **Media sosial & kontak** | Nama platform, tautan, ikon (Instagram/TikTok/GitHub/Email/Tautan umum), nama akun. Tampil di footer dan halaman Kontak |
 | **Footer** | Tagline, judul kolom menu, judul kolom sosial, teks hak cipta, label tautan kode sumber |
-| **Teks antarmuka** | Label tombol, filter, pencarian, dan pesan kosong. Teks jumlah memakai `{tampil}` dan `{total}`, mis. `Menampilkan {tampil} dari {total} prestasi` |
+| **Teks antarmuka** | Label tombol, filter, pencarian, dan pesan kosong. Teks jumlah memakai `{tampil}` dan `{total}`, mis. `Menampilkan {tampil} dari {total} prestasi`. Ada juga label tombol bahasa (`Pilih bahasa`, `Bahasa Indonesia`, `English`) dan nama tingkat prestasi (`Sekolah`, `Kota/Kabupaten`, dst.) yang dipakai di versi English |
 
 ### Beranda
 
@@ -359,6 +367,17 @@ Kursus berstatus "Sedang diikuti" otomatis tampil paling atas.
 
 Halaman Blog mencari di judul, ringkasan, kategori, tag, dan seluruh isi artikel. Waktu baca dihitung otomatis (sekitar 200 kata per menit).
 
+### Versi bahasa Inggris (English)
+
+Tombol `ID | EN` di header membawa pengunjung ke halaman padanan di bahasa lain (mis. `/tentang/` ↔ `/en/about/`, artikel `/blog/judul/` ↔ `/en/blog/judul/`). Semua teks English bisa diubah lewat Pages CMS pada menu berlabel **(English)**. Aturan kerjanya:
+
+- **Teks halaman** (Beranda, Tentang, Kontak, 404, judul halaman daftar, menu, footer, label antarmuka, SEO) ada di `src/content/site/en/` — file JSON terpisah dengan nama yang sama seperti versi Indonesia. Identitas (nama, monogram, email, media sosial, tautan repo, alamat website) tetap memakai satu sumber di **Identitas & Tampilan**.
+- **Prestasi, Sertifikat, Kursus, Proyek:** satu file JSON untuk dua bahasa. Isi bagian **Terjemahan English (opsional)** (`title`, `rank`, `organizer`, `summary`, `issuer`, `description`, `imageAlt`, `tags`, `skills`, dst. sesuai koleksinya). Kolom English yang dikosongkan otomatis memakai teks Indonesia. Tingkat prestasi diterjemahkan lewat **Teks antarmuka → Nama tingkat prestasi** di menu English.
+- **Blog:** artikel English ditulis sebagai file Markdown terpisah di `src/content/blog-en/` (menu **Blog (English)** di CMS) dengan **nama file yang sama** seperti artikel Indonesia di `src/content/blog/`. Bila pasangannya belum ada, atau masih berstatus draft saat build produksi, versi English menampilkan artikel Indonesia agar tautan bahasa tidak rusak. Artikel contoh yang berstatus draft (Indonesia maupun English) tidak ikut tampil di website, RSS, maupun sitemap.
+- **Tanggal, waktu baca, pencarian, dan filter** otomatis mengikuti bahasa halaman (`id-ID` atau `en-US`).
+- **Menyimpan pilihan bahasa:** saat tombol `ID` atau `EN` diklik, pilihan disimpan di `localStorage` dengan kunci `bahasa`. Pengunjung yang memilih English akan diarahkan otomatis ke halaman `/en/...` saat membuka alamat Indonesia; tautan `/en/...` tetap bisa dibuka langsung kapan saja.
+- **SEO:** setiap halaman punya `hreflang` untuk `id`, `en`, dan `x-default`, `og:locale` sesuai bahasa, serta RSS terpisah (`/rss.xml` dan `/en/rss.xml`). Sitemap memuat kedua bahasa.
+
 ### Foto & gambar
 
 - Format yang diterima: JPG, PNG, WebP, AVIF. Maksimal 5 MB.
@@ -371,6 +390,7 @@ Halaman Blog mencari di judul, ringkasan, kategori, tag, dan seluruh isi artikel
 ## 8. Tema, tampilan, dan privasi
 
 - **Tema:** kunjungan pertama mengikuti setelan terang/gelap perangkat. Tombol matahari/bulan di header mengganti tema dan menyimpannya di peramban pengunjung (`localStorage` dengan kunci `tema`).
+- **Bahasa:** tombol `ID | EN` di header (di sebelah tombol tema) mengganti bahasa seluruh halaman dan menyimpan pilihannya di peramban pengunjung (`localStorage` dengan kunci `bahasa`). Halaman Indonesia tetap di alamat utama, versi English di awalan `/en/`. Agar tidak ada kilatan bahasa saat halaman dibuka, pilihan bahasa diterapkan oleh skrip kecil di `<head>` (`src/components/BaseHead.astro`) dan peta alamatnya ada di `src/lib/i18n.ts`.
 - **Mengubah warna/font:** buka `src/styles/global.css`, ubah nilai variabel di bagian paling atas (`--color-bg`, `--color-text`, `--font-display`, `--font-body`, dan seterusnya). Palet sengaja dibatasi hitam, putih, dan abu-abu.
 - **Mengganti favicon:** ganti `public/favicon.svg`, `public/favicon-32.png`, dan `public/apple-touch-icon.png`.
 - **Privasi:** jangan menambahkan alamat rumah, nomor telepon, tanggal lahir lengkap, atau NIS ke konten, foto, atau sertifikat. Halaman Kontak hanya menampilkan email dan media sosial yang kamu isi di **Identitas & Tampilan**.
@@ -389,6 +409,8 @@ Halaman Blog mencari di judul, ringkasan, kategori, tag, dan seluruh isi artikel
 | Tautan di WhatsApp/media sosial menampilkan alamat lama | Samakan kolom **Alamat website** di **Identitas & Tampilan** dengan alamat live website, lalu simpan. |
 | Halaman Prestasi/Blog bilang "tidak ada hasil" | Itu fitur filter/pencarian. Tekan **Atur ulang** atau hapus kata pencarian. |
 | Entri tidak muncul di website | Pastikan tombol **Draft** tidak aktif, lalu tunggu hosting selesai membangun ulang. Saat `npm run dev`, draft memang masih terlihat dengan label DRAFT. |
+| Versi English masih menampilkan teks Indonesia | Isi kolom **Terjemahan English** pada entri (Prestasi/Sertifikat/Kursus/Proyek) atau tambahkan file pasangan di `src/content/blog-en/` dengan nama file yang sama. Teks halaman English diatur di menu **(English)** pada Halaman & Pengaturan. |
+| Tombol bahasa terasa "kembali" ke English saat membuka tautan Indonesia | Itu disengaja: peramban mengingat pilihan terakhir (`localStorage` kunci `bahasa`). Klik `ID` di header untuk kembali ke versi Indonesia. |
 | Ingin menguji hasil final di komputer | Jalankan `npm run build` lalu `npm run preview`, buka alamat yang tertera di terminal. |
 
 ---

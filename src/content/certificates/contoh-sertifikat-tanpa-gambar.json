@@ -4,5 +4,9 @@
   "date": "2025-06-14",
   "credentialId": "CONTOH-SEKOLAH-2025-021",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - School Activity Appreciation Certificate",
+    "issuer": "Sample Nusantara High School (SAMPLE)"
+  }
 }

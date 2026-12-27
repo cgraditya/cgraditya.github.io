@@ -3,9 +3,23 @@
   "platform": "Kelas Online Contoh",
   "status": "ongoing",
   "startDate": "2026-04-01",
-  "skills": ["UI Design", "Figma", "Tipografi"],
+  "skills": [
+    "UI Design",
+    "Figma",
+    "Tipografi"
+  ],
   "description": "CONTOH — Sedang mempelajari prinsip tata letak, warna, dan tipografi untuk merancang antarmuka yang mudah dipakai.",
   "url": "https://example.com/kursus/contoh-ui",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "name": "SAMPLE - Introduction to UI Design",
+    "platform": "Sample Online Class",
+    "skills": [
+      "UI Design",
+      "Figma",
+      "Typography"
+    ],
+    "description": "SAMPLE - Learning the principles of layout, color, and typography to design easy-to-use interfaces."
+  }
 }

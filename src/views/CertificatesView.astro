@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import EmptyState from '../components/ui/EmptyState.astro';
+import SmartImage from '../components/ui/SmartImage.astro';
+import Icon from '../components/ui/Icon.astro';
+import CertificateCard from '../components/cards/CertificateCard.astro';
+import { formatTanggal, getCertificates } from '../lib/content';
+import { getHalaman, getSettings } from '../lib/site';
+import type { Bahasa } from '../lib/i18n';
+
+interface Props {
+  lang?: Bahasa;
+}
+
+const { lang = 'id' } = Astro.props;
+const [settings, halaman, items] = await Promise.all([
+  getSettings(lang),
+  getHalaman(lang),
+  getCertificates(lang),
+]);
+const { ui } = settings;
+const hal = halaman.sertifikat;
+
+const denganGambar = items.flatMap((cert) =>
+  cert.data.image
+    ? [
+        {
+          id: cert.id,
+          judul: cert.data.title,
+          penerbit: cert.data.issuer,
+          tanggal: formatTanggal(cert.data.date, lang),
+          credentialId: cert.data.credentialId || '',
+          gambar: cert.data.image,
+          alt: cert.data.imageAlt || cert.data.title,
+        },
+      ]
+    : [],
+);
+---
+
+<BaseLayout title={hal.eyebrow} description={hal.description}>
+  <PageHeader eyebrow={hal.eyebrow} title={hal.title} lead={hal.description} />
+
+  <section class="section section--after-header" aria-label={hal.eyebrow}>
+    <div class="container">
+      {
+        items.length === 0 ? (
+          <EmptyState title={hal.eyebrow} message={ui.emptyDefault} icon="award" />
+        ) : (
+          <>
+            <div class="grid-3">
+              {items.map((cert) => (
+                <CertificateCard certificate={cert} ui={ui} lang={lang} />
+              ))}
+            </div>
+
+            {denganGambar.length > 0 && (
+              <>
+                <dialog
+                  id="certificate-dialog"
+                  class="lightbox"
+                  aria-labelledby="certificate-dialog-title"
+                >
+                  <div class="lightbox__bar">
+                    <p class="lightbox__title" id="certificate-dialog-title"></p>
+                    <button type="button" class="icon-btn" data-cert-close aria-label={ui.closeDialog}>
+                      <Icon name="close" size={20} />
+                    </button>
+                  </div>
+                  <div class="lightbox__body" data-cert-body></div>
+                </dialog>
+
+                {denganGambar.map((item) => (
+                  <template data-cert-template={item.id}>
+                    <div class="lightbox__media">
+                      <SmartImage
+                        src={item.gambar}
+                        alt={item.alt}
+                        widths={[640, 960, 1280, 1400]}
+                        sizes="(min-width: 1100px) 1020px, 92vw"
+                        grayscale={false}
+                        placeholderLabel={ui.emptyImage}
+                      />
+                    </div>
+                    <div class="lightbox__meta">
+                      <strong>{item.judul}</strong>
+                      <span>{item.penerbit}</span>
+                      <span>{item.tanggal}</span>
+                      {item.credentialId && (
+                        <span>
+                          {ui.credentialId}: {item.credentialId}
+                        </span>
+                      )}
+                    </div>
+                  </template>
+                ))}
+              </>
+            )}
+          </>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('certificate-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    var isi = dialog.querySelector('[data-cert-body]');
+    var judul = dialog.querySelector('#certificate-dialog-title');
+    var tombolTutup = dialog.querySelector('[data-cert-close]');
+    var pemicu = Array.prototype.slice.call(document.querySelectorAll('[data-cert-open]'));
+
+    // Saat JavaScript aktif, tautan membuka lightbox (bukan tab baru).
+    pemicu.forEach(function (tautan) {
+      if (tautan.dataset.labelModal) tautan.setAttribute('aria-label', tautan.dataset.labelModal);
+    });
+
+    document.addEventListener('click', function (e) {
+      var tautan = e.target.closest ? e.target.closest('[data-cert-open]') : null;
+      if (!tautan) return;
+      // Biarkan klik tengah / Ctrl+klik membuka gambar di tab baru seperti tautan biasa.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      var id = tautan.getAttribute('data-cert-open') || '';
+      var aman = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"');
+      var templat = document.querySelector('template[data-cert-template="' + aman + '"]');
+      if (!templat) return;
+
+      e.preventDefault();
+      isi.replaceChildren(templat.content.cloneNode(true));
+      if (judul) judul.textContent = tautan.getAttribute('data-cert-title') || '';
+      dialog.showModal();
+      document.documentElement.classList.add('modal-open');
+    });
+
+    if (tombolTutup) {
+      tombolTutup.addEventListener('click', function () {
+        dialog.close();
+      });
+    }
+
+    // Klik di area gelap di luar kotak dialog menutup lightbox.
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', function () {
+      document.documentElement.classList.remove('modal-open');
+      if (isi) isi.replaceChildren();
+    });
+  })();
+</script>

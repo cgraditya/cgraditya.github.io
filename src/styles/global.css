@@ -667,6 +667,54 @@ a:focus-visible > .smart-image.is-grayscale .smart-image__img {
   flex-shrink: 0;
 }
 
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.125rem;
+  height: 2.5rem;
+  padding: 0.2rem;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: transparent;
+}
+
+.lang-toggle__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.7rem;
+  height: 100%;
+  padding: 0 0.3rem;
+  border-radius: calc(var(--radius) - 1px);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.lang-toggle__link:hover {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.lang-toggle__link[aria-current='true'] {
+  background-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+@media (max-width: 360px) {
+  .brand__name {
+    display: none;
+  }
+}
+
 .theme-toggle {
   position: relative;
 }

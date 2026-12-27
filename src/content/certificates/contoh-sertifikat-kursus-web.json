@@ -7,5 +7,10 @@
   "credentialId": "CONTOH-WEB-2026-001",
   "verifyUrl": "https://example.com/verifikasi/contoh-web-2026-001",
   "featured": true,
-  "draft": false
+  "draft": false,
+  "en": {
+    "title": "SAMPLE - Web Programming Basics Certificate",
+    "issuer": "Sample Learning Platform (SAMPLE)",
+    "imageAlt": "Illustration of a sample teal certificate with an award ribbon (SAMPLE)"
+  }
 }

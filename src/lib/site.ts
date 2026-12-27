@@ -1,6 +1,19 @@
 import { getEntry, type CollectionEntry } from 'astro:content';
+import type { Bahasa } from './i18n';
 
-type SiteKey = 'settings' | 'home' | 'about' | 'contact' | 'notFound' | 'halaman';
+type SiteKey =
+  | 'settings'
+  | 'settingsEn'
+  | 'home'
+  | 'homeEn'
+  | 'about'
+  | 'aboutEn'
+  | 'contact'
+  | 'contactEn'
+  | 'notFound'
+  | 'notFoundEn'
+  | 'halaman'
+  | 'halamanEn';
 
 async function ambilData<K extends SiteKey>(
   collection: K,
@@ -15,31 +28,50 @@ async function ambilData<K extends SiteKey>(
   return entry.data;
 }
 
-export function getSettings() {
-  return ambilData('settings', 'settings');
+/**
+ * Pengaturan situs sesuai bahasa. Versi Inggris memakai identitas yang sama
+ * (nama, email, media sosial, dsb.) dan hanya mengganti bagian teksnya.
+ */
+export async function getSettings(lang: Bahasa = 'id'): Promise<Settings> {
+  const dasar = await ambilData('settings', 'settings');
+  if (lang === 'id') return dasar;
+  const en = await ambilData('settingsEn', 'settings');
+  return {
+    ...dasar,
+    role: en.role,
+    seo: en.seo,
+    menu: en.menu,
+    footer: en.footer,
+    ui: en.ui,
+  };
 }
 
-export type Settings = Awaited<ReturnType<typeof getSettings>>;
+export type Settings = CollectionEntry<'settings'>['data'];
 export type UiLabels = Settings['ui'];
 
-export function getHome() {
-  return ambilData('home', 'home');
+export function getHome(lang: Bahasa = 'id') {
+  return ambilData(lang === 'en' ? 'homeEn' : 'home', 'home');
 }
 
-export function getAbout() {
-  return ambilData('about', 'about');
+export function getAbout(lang: Bahasa = 'id') {
+  return ambilData(lang === 'en' ? 'aboutEn' : 'about', 'about');
 }
 
-export function getContact() {
-  return ambilData('contact', 'contact');
+export function getContact(lang: Bahasa = 'id') {
+  return ambilData(lang === 'en' ? 'contactEn' : 'contact', 'contact');
 }
 
-export function getNotFound() {
-  return ambilData('notFound', 'notfound');
+export function getNotFound(lang: Bahasa = 'id') {
+  return ambilData(lang === 'en' ? 'notFoundEn' : 'notFound', 'notfound');
 }
 
-export function getHalaman() {
-  return ambilData('halaman', 'pages');
+export function getHalaman(lang: Bahasa = 'id') {
+  return ambilData(lang === 'en' ? 'halamanEn' : 'halaman', 'pages');
+}
+
+/** Nama tingkat prestasi sesuai bahasa (mis. Sekolah -> School). */
+export function labelLevel(ui: UiLabels, level: string) {
+  return (ui.levelLabels as Record<string, string>)[level] ?? level;
 }
 
 /** Gabungkan judul halaman dengan template, mis. "%s — cgraditya". */

@@ -1,36 +1,5 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHeader from '../components/ui/PageHeader.astro';
-import EmptyState from '../components/ui/EmptyState.astro';
-import ProjectCard from '../components/cards/ProjectCard.astro';
-import { getProjects } from '../lib/content';
-import { getHalaman, getSettings } from '../lib/site';
-
-const [settings, halaman, items] = await Promise.all([
-  getSettings(),
-  getHalaman(),
-  getProjects(),
-]);
-const { ui } = settings;
-const hal = halaman.proyek;
+import ProjectsView from '../views/ProjectsView.astro';
 ---
 
-<BaseLayout title={hal.eyebrow} description={hal.description}>
-  <PageHeader eyebrow={hal.eyebrow} title={hal.title} lead={hal.description} />
-
-  <section class="section section--after-header" aria-label={hal.eyebrow}>
-    <div class="container">
-      {
-        items.length === 0 ? (
-          <EmptyState title={hal.eyebrow} message={ui.emptyDefault} icon="code" />
-        ) : (
-          <div class="grid-3">
-            {items.map((project) => (
-              <ProjectCard project={project} ui={ui} />
-            ))}
-          </div>
-        )
-      }
-    </div>
-  </section>
-</BaseLayout>
+<ProjectsView lang="id" />

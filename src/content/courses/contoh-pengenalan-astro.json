@@ -4,9 +4,23 @@
   "status": "completed",
   "startDate": "2025-05-01",
   "endDate": "2025-05-30",
-  "skills": ["Astro", "Markdown", "Komponen"],
+  "skills": [
+    "Astro",
+    "Markdown",
+    "Komponen"
+  ],
   "description": "CONTOH — Belajar membuat halaman statis, komponen, dan mengelola konten dengan Markdown.",
   "url": "https://example.com/kursus/contoh-astro",
   "featured": false,
-  "draft": false
+  "draft": false,
+  "en": {
+    "name": "SAMPLE - Introduction to Astro for Static Websites",
+    "platform": "Sample Documentation",
+    "skills": [
+      "Astro",
+      "Markdown",
+      "Components"
+    ],
+    "description": "SAMPLE - Learning to build static pages, components, and manage content with Markdown."
+  }
 }
