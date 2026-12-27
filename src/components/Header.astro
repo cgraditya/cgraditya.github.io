@@ -14,10 +14,13 @@ const { ui, menu } = settings;
 const lang = bahasaDariUrl(Astro.url);
 
 const sekarang = (Astro.url.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+const beranda = (rute(lang, 'home').replace(/\/+$/, '') || '/').toLowerCase();
 
 function linkAktif(href: string) {
   const tujuan = (href.replace(/\/+$/, '') || '/').toLowerCase();
-  if (tujuan === '/') return sekarang === '/';
+  // Beranda (/ atau /en) hanya aktif persis di beranda, bukan di semua
+  // halaman yang alamatnya diawali "/en".
+  if (tujuan === '/' || tujuan === beranda) return sekarang === tujuan;
   return sekarang === tujuan || sekarang.startsWith(`${tujuan}/`);
 }
 ---
