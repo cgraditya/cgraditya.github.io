@@ -1,0 +1,73 @@
+---
+import Icon from './ui/Icon.astro';
+import { isHttpUrl } from '../lib/content';
+import type { IconName } from '../lib/icons';
+import type { Settings } from '../lib/site';
+
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const { ui, menu, socials, footer } = settings;
+const tahun = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <a class="brand" href="/">
+          <span class="brand__mark" aria-hidden="true">{settings.monogram}</span>
+          <span class="brand__name">{settings.name}</span>
+        </a>
+        <p class="site-footer__tagline">{footer.tagline}</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label={ui.footerNav}>
+        <p class="site-footer__title">{footer.navTitle}</p>
+        <ul>
+          {
+            menu.map((item) => (
+              <li>
+                <a href={item.href}>{item.label}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="site-footer__social">
+        <p class="site-footer__title">{footer.socialTitle}</p>
+        <ul aria-label={ui.socialLinks}>
+          {
+            socials.map((sosial) => (
+              <li>
+                <a
+                  href={sosial.url}
+                  target={isHttpUrl(sosial.url) ? '_blank' : undefined}
+                  rel={isHttpUrl(sosial.url) ? 'noopener noreferrer' : undefined}
+                >
+                  <Icon name={sosial.icon as IconName} size={16} />
+                  <span>{sosial.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>© {tahun} {settings.name}. {footer.credit}</p>
+      {
+        isHttpUrl(settings.repoUrl) && (
+          <a href={settings.repoUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="code" size={15} />
+            <span>{footer.sourceLabel}</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</footer>

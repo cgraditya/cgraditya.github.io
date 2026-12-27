@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import Icon from '../components/ui/Icon.astro';
+import { isHttpUrl } from '../lib/content';
+import type { IconName } from '../lib/icons';
+import { getContact, getSettings } from '../lib/site';
+
+const settings = await getSettings();
+const contact = await getContact();
+const email = settings.email;
+const emailHref = email ? `mailto:${email}` : '';
+---
+
+<BaseLayout title={contact.eyebrow} description={contact.lead}>
+  <PageHeader eyebrow={contact.eyebrow} title={contact.title} lead={contact.lead} />
+
+  <section class="section section--after-header" aria-label={contact.eyebrow}>
+    <div class="container">
+      {
+        email && (
+          <div class="contact-grid">
+            <div class="contact-panel">
+              <p class="eyebrow">{contact.directTitle}</p>
+              <h2 class="contact-panel__title">{contact.emailLabel}</h2>
+              <a class="contact-email" href={emailHref}>
+                {email}
+              </a>
+
+              <div class="contact-actions">
+                <a class="btn btn--primary" href={emailHref}>
+                  <Icon name="mail" size={17} />
+                  <span>{contact.emailLabel}</span>
+                </a>
+                <button
+                  type="button"
+                  class="btn btn--ghost"
+                  data-copy-button
+                  data-email={email}
+                  data-label-default={contact.copyLabel}
+                  data-label-copied={contact.copiedLabel}
+                  data-status-error={contact.copyErrorLabel}
+                >
+                  <Icon name="copy" size={17} />
+                  <span data-copy-label>{contact.copyLabel}</span>
+                </button>
+              </div>
+
+              <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+              {contact.emailNote && <p class="contact-note">{contact.emailNote}</p>}
+            </div>
+
+            <div class="contact-panel">
+              <p class="eyebrow">{settings.footer.socialTitle}</p>
+              <h2 class="contact-panel__title">{contact.socialTitle}</h2>
+              <p class="contact-panel__desc">{contact.socialDescription}</p>
+
+              <ul class="contact-socials" aria-label={settings.ui.socialLinks}>
+                {settings.socials.map((sosial) => {
+                  const eksternal = isHttpUrl(sosial.url);
+                  return (
+                    <li>
+                      <a
+                        class="contact-social"
+                        href={sosial.url}
+                        target={eksternal ? '_blank' : undefined}
+                        rel={eksternal ? 'noopener noreferrer' : undefined}
+                      >
+                        <span class="contact-social__icon" aria-hidden="true">
+                          <Icon name={sosial.icon as IconName} size={19} />
+                        </span>
+                        <span class="contact-social__text">
+                          <span class="contact-social__label">{sosial.label}</span>
+                          <span class="contact-social__handle">{sosial.handle}</span>
+                        </span>
+                        {eksternal && (
+                          <>
+                            <Icon name="external" size={17} class="contact-social__arrow" />
+                            <span class="sr-only">({settings.ui.newTab})</span>
+                          </>
+                        )}
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+        )
+      }
+
+      <p class="contact-privacy">
+        <Icon name="shield" size={20} />
+        <span>{contact.privacyNote}</span>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    var tombol = document.querySelector('[data-copy-button]');
+    if (!tombol) return;
+    var status = document.querySelector('[data-copy-status]');
+    var label = tombol.querySelector('[data-copy-label]');
+    var timer = null;
+
+    function salinTeks(teks) {
+      if (navigator.clipboard && window.isSecureContext) {
+        return navigator.clipboard.writeText(teks).then(
+          function () {
+            return true;
+          },
+          function () {
+            return salinManual(teks);
+          },
+        );
+      }
+      return Promise.resolve(salinManual(teks));
+    }
+
+    function salinManual(teks) {
+      var area = document.createElement('textarea');
+      area.value = teks;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '0';
+      area.style.left = '0';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      var berhasil = false;
+      try {
+        // Cadangan untuk peramban lama / konteks non-HTTPS.
+        // @ts-ignore
+        berhasil = document.execCommand('copy');
+      } catch (e) {}
+      area.remove();
+      return berhasil;
+    }
+
+    tombol.addEventListener('click', function () {
+      salinTeks(tombol.dataset.email || '').then(function (berhasil) {
+        window.clearTimeout(timer);
+        if (berhasil) {
+          if (status) status.textContent = tombol.dataset.labelCopied || '';
+          if (label) label.textContent = tombol.dataset.labelDefault || '';
+          tombol.disabled = true;
+          timer = window.setTimeout(function () {
+            if (status) status.textContent = '';
+            tombol.disabled = false;
+          }, 3000);
+        } else if (status) {
+          status.textContent = tombol.dataset.statusError || '';
+        }
+      });
+    });
+  })();
+</script>

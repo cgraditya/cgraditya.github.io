@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  linkLabel?: string;
+  linkHref?: string;
+  class?: string;
+}
+
+const { id, eyebrow, title, description, linkLabel, linkHref, class: className } = Astro.props;
+---
+
+<div class:list={['section-heading', className]}>
+  <div class="section-heading__main">
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h2 id={id} class="section-heading__title" style={eyebrow ? undefined : 'margin-top: 0'}>
+      {title}
+    </h2>
+    {description && <p class="section-heading__desc">{description}</p>}
+  </div>
+  {
+    linkLabel && linkHref && (
+      <div class="section-heading__action">
+        <a class="link-arrow" href={linkHref}>
+          <span>{linkLabel}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </div>
+    )
+  }
+</div>

@@ -1,0 +1,85 @@
+---
+import Icon from './ui/Icon.astro';
+import type { UiLabels } from '../lib/site';
+
+interface Props {
+  ui: UiLabels;
+}
+
+const { ui } = Astro.props;
+---
+
+<button
+  type="button"
+  class="icon-btn theme-toggle"
+  id="tombol-tema"
+  data-label-dark={ui.themeToDark}
+  data-label-light={ui.themeToLight}
+  aria-label={ui.themeToDark}
+  title={ui.themeToDark}
+>
+  <span class="theme-toggle__moon" aria-hidden="true">
+    <Icon name="moon" size={18} />
+  </span>
+  <span class="theme-toggle__sun" aria-hidden="true">
+    <Icon name="sun" size={18} />
+  </span>
+</button>
+
+<script is:inline>
+  (function () {
+    var tombol = document.getElementById('tombol-tema');
+    if (!tombol) return;
+    var root = document.documentElement;
+
+    function temaSekarang() {
+      return root.dataset.theme === 'dark' ? 'dark' : 'light';
+    }
+
+    function perbaruiLabel() {
+      var label =
+        temaSekarang() === 'dark' ? tombol.dataset.labelLight : tombol.dataset.labelDark;
+      tombol.setAttribute('aria-label', label);
+      tombol.setAttribute('title', label);
+    }
+
+    function terapkan(tema) {
+      root.dataset.theme = tema;
+      perbaruiLabel();
+    }
+
+    tombol.addEventListener('click', function () {
+      var berikutnya = temaSekarang() === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem('tema', berikutnya);
+      } catch (e) {}
+      terapkan(berikutnya);
+    });
+
+    // Sinkronkan tema antar-tab yang sedang terbuka.
+    window.addEventListener('storage', function (e) {
+      if (e.key === 'tema' && (e.newValue === 'light' || e.newValue === 'dark')) {
+        terapkan(e.newValue);
+      }
+    });
+
+    // Ikuti perubahan tema perangkat selama pengunjung belum memilih manual.
+    if (window.matchMedia) {
+      var media = window.matchMedia('(prefers-color-scheme: dark)');
+      var saatBerubah = function (e) {
+        var tersimpan = null;
+        try {
+          tersimpan = localStorage.getItem('tema');
+        } catch (err) {}
+        if (tersimpan !== 'light' && tersimpan !== 'dark') {
+          terapkan(e.matches ? 'dark' : 'light');
+        }
+      };
+      if (typeof media.addEventListener === 'function') {
+        media.addEventListener('change', saatBerubah);
+      }
+    }
+
+    perbaruiLabel();
+  })();
+</script>

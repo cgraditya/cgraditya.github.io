@@ -1,0 +1,20 @@
+# Dependensi
+node_modules/
+
+# Hasil build
+dist/
+.astro/
+
+# Rahasia / environment
+.env
+.env.*
+!.env.example
+
+# Berkas sistem
+.DS_Store
+Thumbs.db
+*.log
+
+# Folder lokal Netlify / Vercel
+.netlify/
+.vercel/

@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+import type { IconName } from '../../lib/icons';
+
+interface Props {
+  message: string;
+  title?: string;
+  icon?: IconName;
+  actionLabel?: string;
+  actionHref?: string;
+}
+
+const {
+  message,
+  title,
+  icon = 'inbox',
+  actionLabel,
+  actionHref,
+} = Astro.props;
+---
+
+<div class="empty-state">
+  <span class="empty-state__icon" aria-hidden="true">
+    <Icon name={icon} size={22} />
+  </span>
+  {title && <p class="empty-state__title">{title}</p>}
+  <p class="empty-state__text">{message}</p>
+  {
+    actionLabel && actionHref && (
+      <a class="btn btn--outline btn--sm empty-state__action" href={actionHref}>
+        {actionLabel}
+      </a>
+    )
+  }
+</div>

@@ -1,0 +1,83 @@
+---
+import SmartImage from '../ui/SmartImage.astro';
+import Icon from '../ui/Icon.astro';
+import { isHttpUrl, type Project } from '../../lib/content';
+import type { UiLabels } from '../../lib/site';
+
+interface Props {
+  project: Project;
+  ui: UiLabels;
+}
+
+const { project, ui } = Astro.props;
+const { data } = project;
+const altGambar = data.imageAlt || data.title;
+---
+
+<article class="card project-card">
+  <SmartImage
+    src={data.image}
+    alt={altGambar}
+    aspect="16 / 10"
+    class="card__media"
+    widths={[400, 640, 840, 1120]}
+    sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
+    placeholderLabel={ui.emptyImage}
+  />
+
+  <div class="card__body">
+    <div class="card__top">
+      <p class="card__meta">
+        <span>{data.year}</span>
+      </p>
+      <div class="card__badges">
+        {data.draft && <span class="badge badge--draft">{ui.draft}</span>}
+        {data.featured && <span class="badge badge--outline">{ui.featured}</span>}
+      </div>
+    </div>
+
+    <h3 class="card__title">{data.title}</h3>
+    <p class="card__text">{data.description}</p>
+
+    {
+      data.tags.length > 0 && (
+        <ul class="tag-list" aria-label={ui.projectTags}>
+          {data.tags.map((tag) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    {
+      (isHttpUrl(data.url) || isHttpUrl(data.repoUrl)) && (
+        <div class="card__footer">
+          {isHttpUrl(data.url) && (
+            <a
+              class="link-arrow link-arrow--external"
+              href={data.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{ui.projectVisit}</span>
+              <Icon name="external" size={15} />
+              <span class="sr-only">({ui.newTab})</span>
+            </a>
+          )}
+          {isHttpUrl(data.repoUrl) && (
+            <a
+              class="link-arrow link-arrow--external"
+              href={data.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="code" size={15} />
+              <span>{ui.projectRepo}</span>
+              <span class="sr-only">({ui.newTab})</span>
+            </a>
+          )}
+        </div>
+      )
+    }
+  </div>
+</article>

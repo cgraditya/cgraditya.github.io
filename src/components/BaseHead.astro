@@ -1,0 +1,130 @@
+---
+import '@fontsource-variable/inter/index.css';
+import '@fontsource-variable/space-grotesk/index.css';
+import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { judulHalaman, urlAbsolut, type Settings } from '../lib/site';
+
+interface Props {
+  settings: Settings;
+  title?: string;
+  description?: string;
+  image?: string | ImageMetadata;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  settings,
+  title,
+  description = settings.seo.description,
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
+
+const judul = title ? judulHalaman(settings.seo.titleTemplate, title) : settings.seo.defaultTitle;
+
+// URL kanonik selalu memakai alamat resmi dari Pengaturan Situs.
+const kanonik = urlAbsolut(settings.url, Astro.url.pathname);
+
+let gambarMentah = settings.seo.ogImage || '/og-default.jpg';
+if (image && typeof image !== 'string') {
+  gambarMentah = image.src;
+} else if (typeof image === 'string' && image.trim()) {
+  gambarMentah = image.trim();
+}
+const gambarOg = /^https?:\/\//i.test(gambarMentah)
+  ? gambarMentah
+  : urlAbsolut(settings.url, gambarMentah);
+const altOg = imageAlt || judul;
+const jsonLdTeks = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Pasang tema sebelum halaman dilukis supaya tidak ada kilatan warna. -->
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    root.classList.remove('no-js');
+    root.classList.add('js');
+    var tema = null;
+    try {
+      tema = localStorage.getItem('tema');
+    } catch (e) {}
+    if (tema !== 'light' && tema !== 'dark') {
+      tema =
+        window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
+    }
+    root.dataset.theme = tema;
+  })();
+</script>
+
+<title>{judul}</title>
+<meta name="description" content={description} />
+<meta name="author" content={settings.name} />
+<meta name="generator" content={Astro.generator} />
+{!noindex && <link rel="canonical" href={kanonik} />}
+
+{
+  noindex ? (
+    <meta name="robots" content="noindex, nofollow" />
+  ) : (
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+  )
+}
+
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="alternate" type="application/rss+xml" title={`${settings.name} — Blog`} href="/rss.xml" />
+<link rel="sitemap" type="application/xml" title="Sitemap" href={urlAbsolut(settings.url, '/sitemap-index.xml')} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={settings.name} />
+<meta property="og:locale" content="id_ID" />
+<meta property="og:title" content={judul} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={kanonik} />
+<meta property="og:image" content={gambarOg} />
+<meta property="og:image:alt" content={altOg} />
+{
+  type === 'article' && publishedTime && (
+    <meta property="article:published_time" content={publishedTime.toISOString()} />
+  )
+}
+{
+  type === 'article' && modifiedTime && (
+    <meta property="article:modified_time" content={modifiedTime.toISOString()} />
+  )
+}
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={judul} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={gambarOg} />
+<meta name="twitter:image:alt" content={altOg} />
+{
+  settings.seo.twitterHandle && (
+    <meta name="twitter:site" content={settings.seo.twitterHandle} />
+  )
+}
+
+{jsonLdTeks && <script type="application/ld+json" set:html={jsonLdTeks} />}

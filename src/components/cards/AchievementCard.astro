@@ -1,0 +1,56 @@
+---
+import SmartImage from '../ui/SmartImage.astro';
+import type { Achievement } from '../../lib/content';
+import type { UiLabels } from '../../lib/site';
+
+interface Props {
+  achievement: Achievement;
+  ui: UiLabels;
+  showFeatured?: boolean;
+}
+
+const { achievement, ui, showFeatured = false } = Astro.props;
+const { data } = achievement;
+const altGambar = data.imageAlt || data.title;
+---
+
+<article
+  class="card achievement-card"
+  data-achievement-card
+  data-year={data.year}
+  data-level={data.level}
+>
+  <SmartImage
+    src={data.image}
+    alt={altGambar}
+    aspect="4 / 3"
+    class="card__media"
+    widths={[400, 600, 800, 1000]}
+    sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
+    placeholderLabel={ui.emptyImage}
+  />
+  <div class="card__body">
+    <div class="card__top">
+      <p class="card__meta">
+        <span><span class="sr-only">{ui.year}: </span>{data.year}</span>
+        <span aria-hidden="true">/</span>
+        <span><span class="sr-only">{ui.level}: </span>{data.level}</span>
+      </p>
+      <div class="card__badges">
+        {data.draft && <span class="badge badge--draft">{ui.draft}</span>}
+        {showFeatured && data.featured && <span class="badge badge--outline">{ui.featured}</span>}
+      </div>
+    </div>
+
+    <h3 class="card__title">{data.title}</h3>
+
+    <div class="achievement-card__rank">
+      <strong><span class="sr-only">{ui.rank}: </span>{data.rank}</strong>
+      <span class="achievement-card__organizer">
+        <span class="sr-only">{ui.organizer}: </span>{data.organizer}
+      </span>
+    </div>
+
+    {data.summary && <p class="card__text">{data.summary}</p>}
+  </div>
+</article>

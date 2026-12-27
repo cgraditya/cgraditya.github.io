@@ -1,0 +1,83 @@
+---
+import Icon from '../ui/Icon.astro';
+import { formatBulanTahun, isHttpUrl, type Course } from '../../lib/content';
+import type { UiLabels } from '../../lib/site';
+
+interface Props {
+  course: Course;
+  ui: UiLabels;
+  index: number;
+}
+
+const { course, ui, index } = Astro.props;
+const { data } = course;
+
+const sedangBerjalan = data.status === 'ongoing';
+const mulai = formatBulanTahun(data.startDate);
+const selesai = data.endDate ? formatBulanTahun(data.endDate) : '';
+const periode = sedangBerjalan ? `${mulai} — ${ui.present}` : selesai ? `${mulai} — ${selesai}` : mulai;
+const labelStatus = sedangBerjalan ? ui.courseOngoing : ui.courseCompleted;
+const nomor = String(index + 1).padStart(2, '0');
+---
+
+<article class="card course-card">
+  <div class="card__body">
+    <div class="card__top">
+      <span
+        class:list={['badge', sedangBerjalan ? 'badge--solid badge--ongoing' : 'badge--outline']}
+      >
+        <span class="badge__dot" aria-hidden="true"></span>
+        {labelStatus}
+      </span>
+      <div class="card__badges">
+        {data.draft && <span class="badge badge--draft">{ui.draft}</span>}
+        {data.featured && <span class="badge badge--outline">{ui.featured}</span>}
+        <span class="card__index" aria-hidden="true">{nomor}</span>
+      </div>
+    </div>
+
+    <h3 class="card__title">{data.name}</h3>
+    {data.description && <p class="card__text">{data.description}</p>}
+
+    <dl class="course-card__facts">
+      <div>
+        <dt>{ui.platform}</dt>
+        <dd>{data.platform}</dd>
+      </div>
+      <div>
+        <dt>{ui.period}</dt>
+        <dd>{periode}</dd>
+      </div>
+    </dl>
+
+    {
+      data.skills.length > 0 && (
+        <div class="course-card__skills">
+          <span class="course-card__label">{ui.skills}</span>
+          <ul class="tag-list">
+            {data.skills.map((skill) => (
+              <li class="tag">{skill}</li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+
+    {
+      isHttpUrl(data.url) && (
+        <div class="card__footer">
+          <a
+            class="link-arrow link-arrow--external"
+            href={data.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{ui.visitCourse}</span>
+            <Icon name="external" size={15} />
+            <span class="sr-only">({ui.newTab})</span>
+          </a>
+        </div>
+      )
+    }
+  </div>
+</article>

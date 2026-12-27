@@ -1,0 +1,59 @@
+---
+import type { ImageMetadata } from 'astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string | ImageMetadata;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  image,
+  imageAlt,
+  type = 'website',
+  noindex = false,
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
+
+const settings = await getSettings();
+---
+
+<!doctype html>
+<html lang="id" class="no-js">
+  <head>
+    <BaseHead
+      settings={settings}
+      title={title}
+      description={description}
+      image={image}
+      imageAlt={imageAlt}
+      type={type}
+      noindex={noindex}
+      publishedTime={publishedTime}
+      modifiedTime={modifiedTime}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#konten-utama">{settings.ui.skipToContent}</a>
+    <Header settings={settings} />
+    <main id="konten-utama" tabindex="-1">
+      <slot />
+    </main>
+    <Footer settings={settings} />
+  </body>
+</html>

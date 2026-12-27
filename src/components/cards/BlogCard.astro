@@ -1,0 +1,79 @@
+---
+import SmartImage from '../ui/SmartImage.astro';
+import Icon from '../ui/Icon.astro';
+import { formatTanggal, type Post } from '../../lib/content';
+import type { UiLabels } from '../../lib/site';
+
+interface Props {
+  post: Post;
+  ui: UiLabels;
+  readingMinutes: number;
+  /** Teks yang sudah dinormalisasi ke huruf kecil untuk fitur pencarian. */
+  searchText?: string;
+}
+
+const { post, ui, readingMinutes, searchText = '' } = Astro.props;
+const { data, id } = post;
+const tautan = `/blog/${id}/`;
+const altGambar = data.coverAlt || data.title;
+---
+
+<article
+  class="card card--link blog-card"
+  data-blog-card
+  data-category={data.category}
+  data-tags={data.tags.join('|')}
+  data-search={searchText}
+>
+  {
+    data.cover && (
+      <SmartImage
+        src={data.cover}
+        alt={altGambar}
+        aspect="16 / 9"
+        class="card__media"
+        widths={[400, 640, 840, 1120]}
+        sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
+        placeholderLabel={ui.emptyImage}
+      />
+    )
+  }
+
+  <div class="card__body">
+    <div class="card__top">
+      <span class="badge badge--outline">{data.category}</span>
+      <div class="card__badges">
+        {data.draft && <span class="badge badge--draft">{ui.draft}</span>}
+        {data.featured && <span class="badge">{ui.featured}</span>}
+      </div>
+    </div>
+
+    <h3 class="card__title">
+      <a href={tautan}>{data.title}</a>
+    </h3>
+
+    <p class="card__text">{data.description}</p>
+
+    {
+      data.tags.length > 0 && (
+        <ul class="tag-list" aria-label={ui.postTags}>
+          {data.tags.map((tag) => (
+            <li class="tag">#{tag}</li>
+          ))}
+        </ul>
+      )
+    }
+
+    <div class="card__footer">
+      <p class="card__meta">
+        <span>{formatTanggal(data.pubDate)}</span>
+        <span aria-hidden="true">/</span>
+        <span>{readingMinutes} {ui.minRead}</span>
+      </p>
+      <span class="blog-card__more" aria-hidden="true">
+        <span>{ui.readMore}</span>
+        <Icon name="arrow-right" size={16} />
+      </span>
+    </div>
+  </div>
+</article>

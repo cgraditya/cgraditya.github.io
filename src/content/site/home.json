@@ -1,0 +1,43 @@
+{
+  "hero": {
+    "eyebrow": "Portofolio pribadi — 2026",
+    "greeting": "Halo, saya",
+    "headline": "Belajar, berkarya, dan bertumbuh.",
+    "intro": "Siswa SMA kelas 10 yang sedang menjelajahi desain, pemrograman, dan bisnis. (CONTOH — ganti dengan ceritamu sendiri di menu Beranda.)",
+    "tagline": "Satu langkah kecil setiap hari untuk memahami cara kerja dunia digital. (CONTOH)",
+    "photo": "../../assets/uploads/contoh-foto-profil.jpg",
+    "photoAlt": "Foto ilustrasi potret diri berwarna (CONTOH)",
+    "primaryCta": { "label": "Lihat portofolio", "href": "/proyek/" },
+    "secondaryCta": { "label": "Baca blog", "href": "/blog/" },
+    "statusLabel": "Status saat ini",
+    "statusValue": "Siswa SMA Kelas 10",
+    "factsTitle": "Sekilas catatan",
+    "factLabels": {
+      "achievements": "Prestasi",
+      "projects": "Proyek",
+      "posts": "Artikel"
+    }
+  },
+  "about": {
+    "eyebrow": "Tentang singkat",
+    "title": "Pelajar yang senang mencoba hal baru.",
+    "paragraphs": [
+      "Saya cgraditya, siswa SMA kelas 10 yang tertarik pada desain, pemrograman, dan bisnis. (CONTOH — ganti dengan ceritamu sendiri.)",
+      "Halaman ini adalah tempat saya mendokumentasikan proses belajar: prestasi, sertifikat, kursus, proyek, dan catatan perjalanan. (CONTOH)"
+    ],
+    "linkLabel": "Kenali saya lebih jauh",
+    "linkHref": "/tentang/"
+  },
+  "achievements": {
+    "eyebrow": "Prestasi unggulan",
+    "title": "Tiga pencapaian yang saya banggakan.",
+    "description": "Pilih sampai tiga prestasi lewat tombol \"Unggulan\" di halaman Prestasi. Semua data di bawah ini masih CONTOH.",
+    "linkLabel": "Lihat semua prestasi"
+  },
+  "blog": {
+    "eyebrow": "Catatan terbaru",
+    "title": "Tulisan dari perjalanan belajar.",
+    "description": "Catatan tentang apa yang saya pelajari, coba, dan pikirkan. Semua artikel di bawah ini masih CONTOH.",
+    "linkLabel": "Lihat semua artikel"
+  }
+}

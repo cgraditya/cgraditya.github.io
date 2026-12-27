@@ -1,0 +1,125 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+import Icon from './ui/Icon.astro';
+import type { Settings } from '../lib/site';
+
+interface Props {
+  settings: Settings;
+}
+
+const { settings } = Astro.props;
+const { ui, menu } = settings;
+
+const sekarang = (Astro.url.pathname.replace(/\/+$/, '') || '/').toLowerCase();
+
+function linkAktif(href: string) {
+  const tujuan = (href.replace(/\/+$/, '') || '/').toLowerCase();
+  if (tujuan === '/') return sekarang === '/';
+  return sekarang === tujuan || sekarang.startsWith(`${tujuan}/`);
+}
+---
+
+<header class="site-header" data-site-header>
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      <span class="brand__mark" aria-hidden="true">{settings.monogram}</span>
+      <span class="brand__name">{settings.name}</span>
+    </a>
+
+    <nav class="site-nav" aria-label={ui.mainNav}>
+      <ul class="site-nav__list">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                class="site-nav__link"
+                href={item.href}
+                aria-current={linkAktif(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <ThemeToggle ui={ui} />
+      <button
+        type="button"
+        class="icon-btn nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="menu-mobile"
+        aria-label={ui.openMenu}
+        data-label-open={ui.openMenu}
+        data-label-close={ui.closeMenu}
+      >
+        <span class="nav-toggle__open" aria-hidden="true">
+          <Icon name="menu" size={20} />
+        </span>
+        <span class="nav-toggle__close" aria-hidden="true">
+          <Icon name="close" size={20} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="menu-mobile" data-mobile-nav>
+    <nav class="container" aria-label={ui.mobileNav}>
+      <ul class="mobile-nav__list">
+        {
+          menu.map((item) => (
+            <li>
+              <a
+                class="mobile-nav__link"
+                href={item.href}
+                aria-current={linkAktif(item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    var header = document.querySelector('[data-site-header]');
+    if (!header) return;
+    var tombol = header.querySelector('[data-nav-toggle]');
+    var panel = header.querySelector('[data-mobile-nav]');
+    if (!tombol || !panel) return;
+
+    function aturMenu(buka) {
+      tombol.setAttribute('aria-expanded', buka ? 'true' : 'false');
+      tombol.setAttribute('aria-label', buka ? tombol.dataset.labelClose : tombol.dataset.labelOpen);
+      panel.classList.toggle('is-open', buka);
+    }
+
+    tombol.addEventListener('click', function () {
+      aturMenu(tombol.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest('a')) aturMenu(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && tombol.getAttribute('aria-expanded') === 'true') {
+        aturMenu(false);
+        tombol.focus();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.matchMedia && window.matchMedia('(min-width: 960px)').matches) {
+        aturMenu(false);
+      }
+    });
+  })();
+</script>

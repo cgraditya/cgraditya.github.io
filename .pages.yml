@@ -1,0 +1,718 @@
+# ==========================================================================
+# Konfigurasi Pages CMS (https://pagescms.org) untuk website cgraditya
+# Semua label berbahasa Indonesia agar mudah dipakai dari ponsel/laptop.
+# ==========================================================================
+
+media:
+  input: src/assets/uploads
+  output: ../../assets/uploads
+  rename: safe
+  extensions: [jpg, jpeg, png, webp, avif]
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+  commit:
+    allowCustomMessage: true
+
+content:
+  # ------------------------------------------------------------------------
+  # PENGATURAN & HALAMAN (file JSON di src/content/site/)
+  # ------------------------------------------------------------------------
+  - name: grup_situs
+    label: Halaman & Pengaturan
+    type: group
+    items:
+      - name: site
+        label: Identitas & Tampilan
+        type: file
+        path: src/content/site/settings.json
+        fields:
+          - name: name
+            label: Nama tampilan
+            type: string
+            required: true
+            description: Nama yang tampil besar di beranda, header, dan footer.
+          - name: monogram
+            label: Monogram (logo teks)
+            type: string
+            options:
+              maxlength: 3
+            description: 1 sampai 3 huruf untuk logo kecil di header dan footer, misalnya CG.
+          - name: handle
+            label: Nama pengguna (handle)
+            type: string
+            description: Contoh @cgraditya.
+          - name: role
+            label: Peran / status singkat
+            type: string
+            description: Contoh Siswa SMA Kelas 10.
+          - name: url
+            label: Alamat website
+            type: string
+            required: true
+            description: Alamat lengkap tanpa garis miring di akhir, misalnya https://cgraditya.github.io. Dipakai untuk canonical, sitemap, dan RSS.
+          - name: email
+            label: Alamat email
+            type: string
+            required: true
+            description: Dipakai di halaman Kontak dan tombol salin email.
+          - name: repoUrl
+            label: Tautan repositori GitHub
+            type: string
+            description: Alamat repositori proyek ini, tampil di bagian bawah footer.
+          - name: seo
+            label: SEO & Media Sosial
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Judul, deskripsi, dan gambar bawaan
+            fields:
+              - name: titleTemplate
+                label: Pola judul tab peramban
+                type: string
+                description: Gunakan %s sebagai tempat judul halaman. Contoh %s — cgraditya.
+              - name: defaultTitle
+                label: Judul bawaan beranda
+                type: string
+              - name: description
+                label: Deskripsi bawaan website
+                type: text
+                description: Muncul di hasil pencarian dan saat tautan dibagikan.
+              - name: ogImage
+                label: Gambar bagikan bawaan
+                type: string
+                description: Nama file di folder public, misalnya /og-default.jpg.
+              - name: twitterHandle
+                label: Akun X/Twitter (opsional)
+                type: string
+                description: Contoh @cgraditya. Kosongkan bila tidak ada.
+          - name: menu
+            label: Menu navigasi
+            type: object
+            list: true
+            description: Urutan menu di header dan footer. Tambah atau hapus item sesuai kebutuhan.
+            fields:
+              - name: label
+                label: Nama menu
+                type: string
+                required: true
+              - name: href
+                label: Alamat tujuan
+                type: string
+                required: true
+                description: 'Contoh: / untuk beranda atau /blog/ untuk halaman blog.'
+          - name: socials
+            label: Media sosial & kontak
+            type: object
+            list: true
+            description: Tampil di footer dan halaman Kontak.
+            fields:
+              - name: label
+                label: Nama platform
+                type: string
+                required: true
+              - name: url
+                label: Tautan
+                type: string
+                required: true
+                description: 'Contoh: https://instagram.com/namamu atau mailto:email@contoh.com.'
+              - name: icon
+                label: Ikon
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: instagram, label: Instagram }
+                    - { value: tiktok, label: TikTok }
+                    - { value: github, label: GitHub }
+                    - { value: mail, label: Email }
+                    - { value: link, label: Tautan umum }
+              - name: handle
+                label: Nama akun / alamat
+                type: string
+                description: Teks kecil di bawah nama platform, misalnya @cgraditya.
+          - name: footer
+            label: Footer (bagian bawah)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Tagline dan teks kaki halaman
+            fields:
+              - { name: tagline, label: Tagline footer, type: text }
+              - { name: navTitle, label: Judul kolom menu, type: string }
+              - { name: socialTitle, label: Judul kolom sosial, type: string }
+              - { name: credit, label: Teks hak cipta, type: text }
+              - { name: sourceLabel, label: Label tautan kode sumber, type: string }
+          - name: ui
+            label: Teks antarmuka (tombol, label, pesan)
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Label tombol, filter, pencarian, dan pesan
+            fields:
+              - { name: skipToContent, label: Tautan lompat ke konten, type: string }
+              - { name: mainNav, label: Label navigasi utama, type: string }
+              - { name: mobileNav, label: Label menu seluler, type: string }
+              - { name: footerNav, label: Label navigasi footer, type: string }
+              - { name: socialLinks, label: Label daftar media sosial, type: string }
+              - { name: openMenu, label: Tombol buka menu, type: string }
+              - { name: closeMenu, label: Tombol tutup menu, type: string }
+              - { name: emptyImage, label: Teks saat gambar kosong, type: string }
+              - { name: themeToDark, label: Tombol ganti ke mode gelap, type: string }
+              - { name: themeToLight, label: Tombol ganti ke mode terang, type: string }
+              - { name: readMore, label: Teks baca selengkapnya, type: string }
+              - { name: backToBlog, label: Tautan kembali ke blog, type: string }
+              - { name: backToHome, label: Tautan kembali ke beranda, type: string }
+              - { name: minRead, label: Satuan waktu baca, type: string }
+              - { name: featured, label: Label unggulan, type: string }
+              - { name: draft, label: Label draft, type: string }
+              - { name: newTab, label: Keterangan tab baru, type: string }
+              - { name: emptyDefault, label: Pesan saat konten kosong, type: text }
+              - { name: all, label: Tombol semua filter, type: string }
+              - { name: filterYear, label: Label grup filter tahun, type: string }
+              - { name: filterLevel, label: Label grup filter tingkat, type: string }
+              - name: showingAchievements
+                label: Teks jumlah prestasi
+                type: string
+                description: 'Gunakan {tampil} dan {total}, misalnya Menampilkan {tampil} dari {total} prestasi.'
+              - { name: noFilterResult, label: Pesan filter prestasi kosong, type: text }
+              - { name: resetFilter, label: Tombol atur ulang filter, type: string }
+              - { name: year, label: Label tahun, type: string }
+              - { name: level, label: Label tingkat, type: string }
+              - { name: rank, label: Label peringkat, type: string }
+              - { name: organizer, label: Label penyelenggara, type: string }
+              - { name: issuer, label: Label penerbit sertifikat, type: string }
+              - { name: certificateDate, label: Label tanggal sertifikat, type: string }
+              - { name: credentialId, label: Label ID kredensial, type: string }
+              - { name: verifyCertificate, label: Tautan verifikasi sertifikat, type: string }
+              - { name: openCertificate, label: Tombol perbesar sertifikat, type: string }
+              - { name: closeDialog, label: Tombol tutup dialog, type: string }
+              - { name: openImage, label: Label buka gambar, type: string }
+              - { name: courseOngoing, label: Status kursus berjalan, type: string }
+              - { name: courseCompleted, label: Status kursus selesai, type: string }
+              - { name: platform, label: Label platform, type: string }
+              - { name: period, label: Label periode, type: string }
+              - { name: skills, label: Label skill, type: string }
+              - { name: visitCourse, label: Tautan lihat kursus, type: string }
+              - { name: present, label: Kata sekarang untuk kursus berjalan, type: string }
+              - { name: projectVisit, label: Tautan lihat proyek, type: string }
+              - { name: projectRepo, label: Tautan lihat kode, type: string }
+              - { name: projectTags, label: Label teknologi proyek, type: string }
+              - { name: postTags, label: Label tag artikel, type: string }
+              - { name: updated, label: Kata diperbarui, type: string }
+              - { name: draftNote, label: Catatan artikel draft, type: text }
+              - { name: searchLabel, label: Label kolom pencarian, type: string }
+              - { name: searchPlaceholder, label: Placeholder pencarian, type: string }
+              - { name: filterTag, label: Label filter kategori/tag, type: string }
+              - name: showingPosts
+                label: Teks jumlah artikel
+                type: string
+                description: 'Gunakan {tampil} dan {total}, misalnya Menampilkan {tampil} dari {total} artikel.'
+              - { name: noSearchResult, label: Pesan pencarian kosong, type: text }
+              - { name: resetSearch, label: Tombol hapus pencarian, type: string }
+
+      - name: home
+        label: Beranda
+        type: file
+        path: src/content/site/home.json
+        fields:
+          - name: hero
+            label: Bagian pembuka (hero)
+            type: object
+            fields:
+              - { name: eyebrow, label: Teks kecil di atas nama, type: string }
+              - { name: greeting, label: Sapaan, type: string, description: 'Contoh: Halo, saya.' }
+              - { name: headline, label: Judul besar kedua, type: string }
+              - name: intro
+                label: Paragraf perkenalan
+                type: text
+              - name: tagline
+                label: Tagline
+                type: text
+                description: Kalimat singkat yang tampil dengan garis di sebelah kiri.
+              - name: photo
+                label: Foto profil
+                type: image
+                description: Opsional. Gunakan foto potret (tegak). Bila kosong, tampil placeholder.
+              - { name: photoAlt, label: Deskripsi foto (alt), type: string, description: Wajib diisi bila ada foto. }
+              - name: primaryCta
+                label: Tombol utama
+                type: object
+                fields:
+                  - { name: label, label: Teks tombol, type: string }
+                  - { name: href, label: Alamat tujuan, type: string, description: 'Contoh: /proyek/.' }
+              - name: secondaryCta
+                label: Tombol kedua
+                type: object
+                fields:
+                  - { name: label, label: Teks tombol, type: string }
+                  - { name: href, label: Alamat tujuan, type: string, description: 'Contoh: /blog/.' }
+              - { name: statusLabel, label: Label status, type: string }
+              - { name: statusValue, label: Isi status, type: string, description: 'Contoh: Siswa SMA Kelas 10.' }
+              - { name: factsTitle, label: Judul grup angka statistik, type: string }
+              - name: factLabels
+                label: Label angka statistik
+                type: object
+                fields:
+                  - { name: achievements, label: Label jumlah prestasi, type: string }
+                  - { name: projects, label: Label jumlah proyek, type: string }
+                  - { name: posts, label: Label jumlah artikel, type: string }
+          - name: about
+            label: Tentang singkat
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Ringkasan di bawah hero
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - name: paragraphs
+                label: Paragraf
+                type: text
+                list: true
+              - { name: linkLabel, label: Teks tautan, type: string }
+              - { name: linkHref, label: Alamat tautan, type: string, description: 'Contoh: /tentang/.' }
+          - name: achievements
+            label: Bagian prestasi unggulan
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Judul dan deskripsi bagian prestasi
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - { name: description, label: Deskripsi, type: text }
+              - { name: linkLabel, label: Teks tautan, type: string, description: Tautan selalu menuju halaman Prestasi. }
+          - name: blog
+            label: Bagian catatan terbaru
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Judul dan deskripsi bagian blog
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - { name: description, label: Deskripsi, type: text }
+              - { name: linkLabel, label: Teks tautan, type: string, description: Tautan selalu menuju halaman Blog. }
+
+      - name: about
+        label: Halaman Tentang
+        type: file
+        path: src/content/site/about.json
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title, label: Judul halaman, type: string, required: true }
+          - { name: lead, label: Paragraf pembuka, type: text }
+          - name: story
+            label: Cerita diri
+            type: object
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul cerita, type: string }
+              - name: paragraphs
+                label: Paragraf cerita
+                type: text
+                list: true
+              - name: photo
+                label: Foto pendamping
+                type: image
+                description: Opsional. Bila kosong, bagian foto tidak ditampilkan.
+              - { name: photoAlt, label: Deskripsi foto (alt), type: string, description: Wajib diisi bila ada foto. }
+              - { name: photoCaption, label: Keterangan foto, type: string }
+          - name: interests
+            label: Minat & cita-cita
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Kartu-kartu minat
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - name: items
+                label: Daftar minat
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Judul minat, type: string, required: true }
+                  - { name: description, label: Penjelasan singkat, type: text }
+          - name: skills
+            label: Skill
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Kelompok skill yang sedang dipelajari
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - { name: description, label: Deskripsi, type: text }
+              - name: groups
+                label: Kelompok skill
+                type: object
+                list: true
+                fields:
+                  - { name: category, label: Nama kelompok, type: string, required: true }
+                  - name: items
+                    label: Daftar skill
+                    type: string
+                    list: true
+          - name: timeline
+            label: Timeline perjalanan
+            type: object
+            collapsible:
+              collapsed: true
+              summary: Momen-momen penting
+            fields:
+              - { name: eyebrow, label: Teks kecil, type: string }
+              - { name: title, label: Judul, type: string }
+              - { name: description, label: Deskripsi, type: text }
+              - name: items
+                label: Daftar momen
+                type: object
+                list: true
+                fields:
+                  - { name: period, label: Periode, type: string, required: true, description: 'Contoh: 2026 — Sekarang.' }
+                  - { name: title, label: Judul momen, type: string, required: true }
+                  - { name: description, label: Cerita singkat, type: text }
+
+      - name: contact
+        label: Halaman Kontak
+        type: file
+        path: src/content/site/contact.json
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+          - { name: title, label: Judul halaman, type: string, required: true }
+          - { name: lead, label: Paragraf pembuka, type: text }
+          - { name: directTitle, label: Judul kecil panel email, type: string }
+          - { name: emailLabel, label: Teks tombol kirim email, type: string }
+          - { name: emailNote, label: Catatan di bawah tombol email, type: text }
+          - { name: socialTitle, label: Judul panel media sosial, type: string }
+          - { name: socialDescription, label: Deskripsi panel media sosial, type: text }
+          - { name: copyLabel, label: Teks tombol salin email, type: string }
+          - { name: copiedLabel, label: Pesan email berhasil disalin, type: string }
+          - { name: copyErrorLabel, label: Pesan gagal menyalin email, type: text }
+          - { name: privacyNote, label: Catatan privasi, type: text }
+
+      - name: halaman
+        label: Judul Halaman Daftar
+        type: file
+        path: src/content/site/pages.json
+        fields:
+          - name: prestasi
+            label: Halaman Prestasi
+            type: object
+            collapsible: { collapsed: true, summary: '{title}' }
+            fields: &fieldHalaman
+              - { name: eyebrow, label: Teks kecil di atas judul, type: string }
+              - { name: title, label: Judul halaman, type: string, required: true }
+              - { name: description, label: Deskripsi pembuka, type: text }
+          - name: sertifikat
+            label: Halaman Sertifikat
+            type: object
+            collapsible: { collapsed: true, summary: '{title}' }
+            fields: *fieldHalaman
+          - name: kursus
+            label: Halaman Kursus
+            type: object
+            collapsible: { collapsed: true, summary: '{title}' }
+            fields: *fieldHalaman
+          - name: proyek
+            label: Halaman Proyek
+            type: object
+            collapsible: { collapsed: true, summary: '{title}' }
+            fields: *fieldHalaman
+          - name: blog
+            label: Halaman Blog
+            type: object
+            collapsible: { collapsed: true, summary: '{title}' }
+            fields: *fieldHalaman
+
+      - name: notfound
+        label: Halaman 404
+        type: file
+        path: src/content/site/notfound.json
+        fields:
+          - { name: eyebrow, label: Teks kecil di atas angka, type: string }
+          - { name: code, label: Angka besar, type: string, description: Biasanya 404. }
+          - { name: title, label: Judul, type: string, required: true }
+          - { name: description, label: Penjelasan, type: text }
+          - { name: primaryLabel, label: Teks tombol utama, type: string }
+          - { name: secondaryLabel, label: Teks tombol kedua, type: string }
+
+  # ------------------------------------------------------------------------
+  # KONTEN PORTOFOLIO (satu file per entri)
+  # ------------------------------------------------------------------------
+  - name: grup_portofolio
+    label: Konten Portofolio
+    type: group
+    items:
+      - name: achievements
+        label: Prestasi
+        type: collection
+        path: src/content/achievements
+        format: json
+        filename: '{primary}.json'
+        view:
+          fields: [title, level, year, featured, draft]
+          primary: title
+          sort: [title, level, year]
+          search: [title, organizer, rank]
+          default:
+            sort: year
+            order: desc
+        fields:
+          - name: title
+            label: Judul prestasi
+            type: string
+            required: true
+            description: 'Contoh: Juara 1 Olimpiade Sains Tingkat Sekolah.'
+          - name: level
+            label: Tingkat
+            type: select
+            required: true
+            options:
+              values: [Sekolah, Kota/Kabupaten, Provinsi, Nasional, Internasional]
+          - { name: rank, label: Peringkat atau capaian, type: string, required: true, description: 'Contoh: Juara 1, Finalis, Anggota Aktif.' }
+          - { name: organizer, label: Penyelenggara, type: string, required: true }
+          - { name: year, label: Tahun, type: number, required: true }
+          - name: image
+            label: Foto atau ilustrasi
+            type: image
+            description: Opsional. Bila kosong, website menampilkan kotak placeholder.
+          - name: imageAlt
+            label: Deskripsi gambar (alt)
+            type: string
+            description: Wajib diisi bila ada gambar, agar pembaca layar tahu isinya.
+          - { name: summary, label: Ringkasan (opsional), type: text }
+          - name: featured
+            label: Unggulan (tampil di Beranda)
+            type: boolean
+            default: false
+            description: Aktifkan untuk menampilkan di bagian Prestasi unggulan pada Beranda (maksimal 3 terbaru).
+          - name: draft
+            label: Draft (sembunyikan dari website)
+            type: boolean
+            default: false
+            description: Saat aktif, prestasi ini tidak tampil di website hasil build.
+
+      - name: certificates
+        label: Sertifikat
+        type: collection
+        path: src/content/certificates
+        format: json
+        filename: '{primary}.json'
+        view:
+          fields: [title, issuer, date, featured, draft]
+          primary: title
+          sort: [title, issuer, date]
+          search: [title, issuer, credentialId]
+          default:
+            sort: date
+            order: desc
+        fields:
+          - { name: title, label: Judul sertifikat, type: string, required: true }
+          - { name: issuer, label: Penerbit, type: string, required: true, description: 'Contoh: nama platform kursus atau sekolah.' }
+          - name: date
+            label: Tanggal terbit
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: image
+            label: Foto atau pindaian sertifikat
+            type: image
+            description: Opsional. Bila ada, gambar bisa diklik untuk diperbesar di halaman Sertifikat.
+          - name: imageAlt
+            label: Deskripsi gambar (alt)
+            type: string
+            description: Wajib diisi bila ada gambar.
+          - { name: credentialId, label: ID kredensial (opsional), type: string }
+          - name: verifyUrl
+            label: Tautan verifikasi (opsional)
+            type: string
+            description: Harus diawali http:// atau https://. Bila kosong, tombol verifikasi tidak tampil.
+          - name: featured
+            label: Unggulan (tampil di Beranda)
+            type: boolean
+            default: false
+            description: Penanda unggulan pada kartu sertifikat.
+          - name: draft
+            label: Draft (sembunyikan dari website)
+            type: boolean
+            default: false
+
+      - name: courses
+        label: Kursus
+        type: collection
+        path: src/content/courses
+        format: json
+        filename: '{primary}.json'
+        view:
+          fields: [name, platform, status, startDate, draft]
+          primary: name
+          sort: [name, platform, status, startDate]
+          search: [name, platform, skills]
+          default:
+            sort: startDate
+            order: desc
+        fields:
+          - { name: name, label: Nama kursus, type: string, required: true }
+          - { name: platform, label: Platform atau penyelenggara, type: string, required: true }
+          - name: status
+            label: Status
+            type: select
+            required: true
+            default: ongoing
+            options:
+              values:
+                - { value: ongoing, label: Sedang diikuti }
+                - { value: completed, label: Selesai }
+          - name: startDate
+            label: Tanggal mulai
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: endDate
+            label: Tanggal selesai (opsional)
+            type: date
+            default: ''
+            options:
+              format: yyyy-MM-dd
+            description: Kosongkan bila kursus masih berjalan. Saat status Sedang diikuti, website menampilkan "Sekarang".
+          - name: skills
+            label: Skill yang dipelajari
+            type: string
+            list: true
+            description: Satu skill per baris, tanpa tanda pagar.
+          - { name: description, label: Deskripsi singkat (opsional), type: text }
+          - name: url
+            label: Tautan kursus (opsional)
+            type: string
+            description: Harus diawali http:// atau https://.
+          - name: featured
+            label: Unggulan
+            type: boolean
+            default: false
+          - name: draft
+            label: Draft (sembunyikan dari website)
+            type: boolean
+            default: false
+
+      - name: projects
+        label: Proyek
+        type: collection
+        path: src/content/projects
+        format: json
+        filename: '{primary}.json'
+        view:
+          fields: [title, year, featured, draft]
+          primary: title
+          sort: [title, year]
+          search: [title, description, tags]
+          default:
+            sort: year
+            order: desc
+        fields:
+          - { name: title, label: Judul proyek, type: string, required: true }
+          - { name: description, label: Deskripsi, type: text, required: true }
+          - name: image
+            label: Gambar proyek
+            type: image
+            description: Opsional. Bila kosong, website menampilkan kotak placeholder.
+          - name: imageAlt
+            label: Deskripsi gambar (alt)
+            type: string
+            description: Wajib diisi bila ada gambar.
+          - name: url
+            label: Tautan proyek (opsional)
+            type: string
+            description: Harus diawali http:// atau https://.
+          - name: repoUrl
+            label: Tautan kode sumber (opsional)
+            type: string
+            description: Harus diawali http:// atau https://, misalnya tautan repositori GitHub.
+          - name: tags
+            label: Teknologi yang dipakai
+            type: string
+            list: true
+            description: Satu teknologi per baris, misalnya Astro atau Figma.
+          - { name: year, label: Tahun, type: number, required: true }
+          - name: featured
+            label: Unggulan
+            type: boolean
+            default: false
+          - name: draft
+            label: Draft (sembunyikan dari website)
+            type: boolean
+            default: false
+
+      - name: blog
+        label: Blog
+        type: collection
+        path: src/content/blog
+        filename: '{primary}.md'
+        view:
+          fields: [title, pubDate, category, tags, featured, draft]
+          primary: title
+          sort: [title, pubDate, category]
+          search: [title, description, category, tags]
+          default:
+            sort: pubDate
+            order: desc
+        fields:
+          - name: title
+            label: Judul artikel
+            type: string
+            required: true
+          - name: description
+            label: Ringkasan
+            type: text
+            required: true
+            description: Tampil di kartu blog, hasil pencarian, dan saat tautan dibagikan.
+          - name: pubDate
+            label: Tanggal terbit
+            type: date
+            required: true
+            options:
+              format: yyyy-MM-dd
+          - name: updatedDate
+            label: Tanggal diperbarui (opsional)
+            type: date
+            default: ''
+            options:
+              format: yyyy-MM-dd
+            description: Kosongkan bila artikel belum pernah diperbarui.
+          - name: category
+            label: Kategori
+            type: string
+            required: true
+            description: Satu kategori utama, misalnya Catatan Belajar.
+          - name: tags
+            label: Tag
+            type: string
+            list: true
+            description: Satu tag per baris, tanpa tanda pagar.
+          - name: cover
+            label: Gambar sampul (opsional)
+            type: image
+            description: Opsional. Bila kosong, kartu blog tampil tanpa gambar.
+          - name: coverAlt
+            label: Deskripsi gambar sampul (alt)
+            type: string
+            description: Wajib diisi bila ada gambar sampul.
+          - name: featured
+            label: Unggulan
+            type: boolean
+            default: false
+            description: Menampilkan label Unggulan pada kartu artikel.
+          - name: draft
+            label: Draft (sembunyikan dari website)
+            type: boolean
+            default: false
+            description: Saat aktif, artikel hanya terlihat saat mode pengembangan dan tidak masuk build produksi, RSS, maupun sitemap.
+          - name: body
+            label: Isi artikel
+            type: rich-text
+            description: Tulis artikel di sini. Gunakan tombol gambar di editor untuk menyisipkan gambar dari media.

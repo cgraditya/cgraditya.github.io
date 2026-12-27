@@ -1,0 +1,11 @@
+{
+  "title": "CONTOH — Sertifikat Dasar Pemrograman Web",
+  "issuer": "Platform Belajar Contoh (CONTOH)",
+  "date": "2026-03-20",
+  "image": "../../assets/uploads/contoh-sertifikat-1.jpg",
+  "imageAlt": "Ilustrasi sertifikat contoh berwarna hijau toska dengan pita penghargaan (CONTOH)",
+  "credentialId": "CONTOH-WEB-2026-001",
+  "verifyUrl": "https://example.com/verifikasi/contoh-web-2026-001",
+  "featured": true,
+  "draft": false
+}

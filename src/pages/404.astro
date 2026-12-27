@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/ui/Icon.astro';
+import { getNotFound } from '../lib/site';
+
+const notFound = await getNotFound();
+---
+
+<BaseLayout title={notFound.title} description={notFound.description} noindex>
+  <section class="error-page" aria-labelledby="judul-404">
+    <div class="container">
+      <div class="error-page__inner">
+        <p class="eyebrow">{notFound.eyebrow}</p>
+        <p class="error-page__code" aria-hidden="true">{notFound.code}</p>
+        <h1 class="error-page__title" id="judul-404">{notFound.title}</h1>
+        <p class="error-page__desc">{notFound.description}</p>
+        <div class="error-page__actions">
+          <a class="btn btn--primary" href="/">
+            <Icon name="arrow-left" size={17} />
+            <span>{notFound.primaryLabel}</span>
+          </a>
+          <a class="btn btn--ghost" href="/blog/">
+            <span>{notFound.secondaryLabel}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

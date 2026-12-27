@@ -1,0 +1,98 @@
+---
+import SmartImage from '../ui/SmartImage.astro';
+import Icon from '../ui/Icon.astro';
+import { formatTanggal, isHttpUrl, type Certificate } from '../../lib/content';
+import type { UiLabels } from '../../lib/site';
+
+interface Props {
+  certificate: Certificate;
+  ui: UiLabels;
+}
+
+const { certificate, ui } = Astro.props;
+const { data, id } = certificate;
+const altGambar = data.imageAlt || data.title;
+const labelModal = `${ui.openCertificate}: ${data.title}`;
+const labelTanpaJs = `${ui.openImage}: ${data.title} (${ui.newTab})`;
+---
+
+<article class="card certificate-card">
+  {
+    data.image ? (
+      <a
+        class="certificate-card__link"
+        href={data.image.src}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cert-open={id}
+        data-cert-title={data.title}
+        data-label-modal={labelModal}
+        aria-label={labelTanpaJs}
+      >
+        <SmartImage
+          src={data.image}
+          alt={altGambar}
+          aspect="7 / 5"
+          class="card__media"
+          widths={[400, 600, 840, 1100]}
+          sizes="(min-width: 1000px) 340px, (min-width: 640px) 45vw, 92vw"
+          placeholderLabel={ui.emptyImage}
+        />
+        <span class="certificate-card__zoom" aria-hidden="true">
+          <Icon name="maximize" size={16} />
+        </span>
+      </a>
+    ) : (
+      <SmartImage
+        src={undefined}
+        alt={altGambar}
+        aspect="7 / 5"
+        class="card__media"
+        placeholderLabel={ui.emptyImage}
+      />
+    )
+  }
+
+  <div class="card__body">
+    <div class="card__top">
+      <p class="card__meta">
+        <span><span class="sr-only">{ui.certificateDate}: </span>{formatTanggal(data.date)}</span>
+      </p>
+      <div class="card__badges">
+        {data.draft && <span class="badge badge--draft">{ui.draft}</span>}
+        {data.featured && <span class="badge badge--outline">{ui.featured}</span>}
+      </div>
+    </div>
+
+    <h3 class="card__title">{data.title}</h3>
+    <p class="card__text">
+      <span class="sr-only">{ui.issuer}: </span>{data.issuer}
+    </p>
+
+    {
+      data.credentialId && (
+        <p class="certificate-card__id">
+          <span>{ui.credentialId}:</span>
+          <code>{data.credentialId}</code>
+        </p>
+      )
+    }
+
+    {
+      isHttpUrl(data.verifyUrl) && (
+        <div class="card__footer">
+          <a
+            class="link-arrow link-arrow--external"
+            href={data.verifyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>{ui.verifyCertificate}</span>
+            <Icon name="external" size={15} />
+            <span class="sr-only">({ui.newTab})</span>
+          </a>
+        </div>
+      )
+    }
+  </div>
+</article>

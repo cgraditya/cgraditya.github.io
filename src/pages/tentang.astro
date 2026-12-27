@@ -1,0 +1,141 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/ui/PageHeader.astro';
+import SmartImage from '../components/ui/SmartImage.astro';
+import { getAbout, getSettings } from '../lib/site';
+
+const settings = await getSettings();
+const about = await getAbout();
+const { ui } = settings;
+
+const { story, interests, skills, timeline } = about;
+const adaCerita = story.paragraphs.length > 0 || Boolean(story.photo);
+const grupSkill = skills.groups.filter((grup) => grup.items.length > 0);
+---
+
+<BaseLayout title={about.eyebrow} description={about.lead}>
+  <PageHeader eyebrow={about.eyebrow} title={about.title} lead={about.lead} />
+
+  {
+    adaCerita && (
+      <section class="section section--after-header" aria-labelledby="judul-cerita">
+        <div class="container">
+          <div class:list={['about-story', !story.photo && 'about-story--no-photo']}>
+            {story.photo && (
+              <figure class="about-story__photo">
+                <SmartImage
+                  src={story.photo}
+                  alt={story.photoAlt || story.title}
+                  aspect="4 / 3"
+                  widths={[400, 600, 800, 1000]}
+                  sizes="(min-width: 860px) 420px, 92vw"
+                  placeholderLabel={ui.emptyImage}
+                />
+                {story.photoCaption && (
+                  <figcaption class="about-story__caption">{story.photoCaption}</figcaption>
+                )}
+              </figure>
+            )}
+
+            <div class="about-story__text">
+              <p class="eyebrow">{story.eyebrow}</p>
+              <h2 class="section-heading__title" id="judul-cerita" style="margin-bottom: 1.2rem">
+                {story.title}
+              </h2>
+              {story.paragraphs.map((paragraf) => <p>{paragraf}</p>)}
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    interests.items.length > 0 && (
+      <section class="section" aria-labelledby="judul-minat">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-heading__main">
+              <p class="eyebrow">{interests.eyebrow}</p>
+              <h2 class="section-heading__title" id="judul-minat">
+                {interests.title}
+              </h2>
+            </div>
+          </div>
+          <div class="interests-grid">
+            {interests.items.map((item, index) => (
+              <article class="interest-card">
+                <span class="interest-card__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3 class="interest-card__title">{item.title}</h3>
+                <p class="interest-card__desc">{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    grupSkill.length > 0 && (
+      <section class="section" aria-labelledby="judul-skill">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-heading__main">
+              <p class="eyebrow">{skills.eyebrow}</p>
+              <h2 class="section-heading__title" id="judul-skill">
+                {skills.title}
+              </h2>
+              {skills.description && (
+                <p class="section-heading__desc">{skills.description}</p>
+              )}
+            </div>
+          </div>
+          <div class="skills-grid">
+            {grupSkill.map((grup) => (
+              <div class="skill-group">
+                <h3 class="skill-group__title">{grup.category}</h3>
+                <ul class="skill-group__list" aria-label={grup.category}>
+                  {grup.items.map((item) => (
+                    <li class="tag">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    timeline.items.length > 0 && (
+      <section class="section" aria-labelledby="judul-timeline">
+        <div class="container">
+          <div class="section-heading">
+            <div class="section-heading__main">
+              <p class="eyebrow">{timeline.eyebrow}</p>
+              <h2 class="section-heading__title" id="judul-timeline">
+                {timeline.title}
+              </h2>
+              {timeline.description && (
+                <p class="section-heading__desc">{timeline.description}</p>
+              )}
+            </div>
+          </div>
+          <ol class="timeline">
+            {timeline.items.map((item) => (
+              <li class="timeline__item">
+                <p class="timeline__period">{item.period}</p>
+                <h3 class="timeline__title">{item.title}</h3>
+                <p class="timeline__desc">{item.description}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

@@ -1,0 +1,27 @@
+{
+  "prestasi": {
+    "eyebrow": "Prestasi",
+    "title": "Bukti dari proses belajar.",
+    "description": "Kumpulan pencapaian yang saya dokumentasikan. Semua data di halaman ini masih CONTOH — ganti atau hapus lewat Pages CMS."
+  },
+  "sertifikat": {
+    "eyebrow": "Sertifikat",
+    "title": "Tanda belajar yang terdokumentasi.",
+    "description": "Galeri sertifikat dan bukti penyelesaian kursus. Klik gambar untuk memperbesarnya. Semua data di halaman ini masih CONTOH."
+  },
+  "kursus": {
+    "eyebrow": "Kursus",
+    "title": "Yang sedang dan sudah saya pelajari.",
+    "description": "Catatan kursus yang saya ikuti, lengkap dengan status dan skill yang dipelajari. Semua data di halaman ini masih CONTOH."
+  },
+  "proyek": {
+    "eyebrow": "Proyek",
+    "title": "Karya yang pernah saya bangun.",
+    "description": "Eksperimen, tugas, dan proyek pribadi yang membantu saya belajar. Semua data di halaman ini masih CONTOH."
+  },
+  "blog": {
+    "eyebrow": "Blog",
+    "title": "Catatan perjalanan belajar.",
+    "description": "Tulisan singkat tentang proses belajar, pengalaman, dan rencana. Semua artikel di halaman ini masih CONTOH."
+  }
+}
