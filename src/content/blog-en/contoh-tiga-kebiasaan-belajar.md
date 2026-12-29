@@ -1,16 +1,14 @@
 ---
-title: "SAMPLE - Three Small Habits for Consistent Learning"
-description: "SAMPLE - A sample note about simple habits that help keep the motivation to learn going between school schedules."
+title: "Three Small Habits for Consistent Learning"
+description: "A note about simple habits that help keep the motivation to learn going between school schedules."
 pubDate: 2026-09-14
 category: "Habits"
 tags: ["learning", "productivity", "notes"]
 cover: "../../assets/uploads/contoh-blog-2.jpg"
-coverAlt: "Illustration of a colorful checklist on a teal desk (SAMPLE)"
+coverAlt: "Illustration of a colorful checklist on a teal desk"
 featured: false
 draft: false
 ---
-
-> **Note:** This post is a **SAMPLE**. Its content is not the author's real experience and is only used to demonstrate the blog layout.
 
 ## 1. Set aside a small amount of time, not the perfect amount
 

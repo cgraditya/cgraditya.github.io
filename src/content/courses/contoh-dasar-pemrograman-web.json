@@ -14,13 +14,13 @@
   "featured": true,
   "draft": false,
   "en": {
-    "name": "SAMPLE - Web Programming Basics (HTML, CSS, JavaScript)",
-    "platform": "Sample Learning Platform",
+    "name": "Web Programming Basics (HTML, CSS, JavaScript)",
+    "platform": "Learning Platform",
     "skills": [
       "HTML",
       "CSS",
       "JavaScript"
     ],
-    "description": "SAMPLE - An introductory course on understanding page structure, styling, and basic browser interactions."
+    "description": "An introductory course on understanding page structure, styling, and basic browser interactions."
   }
 }

@@ -1,6 +1,6 @@
 ---
-title: "SAMPLE - Draft: Next Semester Learning Plan"
-description: "SAMPLE - A draft post to test the draft feature. This post does not appear on the production website."
+title: "Draft: Next Semester Learning Plan"
+description: "A draft post to test the draft feature. This post does not appear on the production website."
 pubDate: 2026-12-01
 category: "Planning"
 tags: ["planning", "learning"]
@@ -8,7 +8,7 @@ featured: false
 draft: true
 ---
 
-> **Note:** This is a **SAMPLE DRAFT**. When the website is built for production, posts with `draft: true` are automatically hidden from the blog list, home page, RSS, and sitemap.
+> **Note:** When the website is built for production, posts with `draft: true` are automatically hidden from the blog list, home page, RSS, and sitemap.
 
 ## Plans I want to try
 

@@ -14,9 +14,9 @@
   "featured": true,
   "draft": false,
   "en": {
-    "title": "SAMPLE - Personal Portfolio Website",
-    "description": "SAMPLE - The site you are looking at: a static portfolio with light/dark mode, a blog, a certificate gallery, and content management through Pages CMS.",
-    "imageAlt": "Illustration of a portfolio page inside a browser window (SAMPLE)",
+    "title": "Personal Portfolio Website",
+    "description": "The site you are looking at: a static portfolio with light/dark mode, a blog, a certificate gallery, and content management through Pages CMS.",
+    "imageAlt": "Illustration of a portfolio page inside a browser window",
     "tags": [
       "Astro",
       "TypeScript",

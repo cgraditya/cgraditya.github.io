@@ -13,9 +13,9 @@
   "featured": false,
   "draft": false,
   "en": {
-    "title": "SAMPLE - Simple Study Notes App",
-    "description": "SAMPLE - An experiment building a notes list with add, mark-as-done, and local browser storage features.",
-    "imageAlt": "Illustration of a blue and yellow notes app interface (SAMPLE)",
+    "title": "Simple Study Notes App",
+    "description": "An experiment building a notes list with add, mark-as-done, and local browser storage features.",
+    "imageAlt": "Illustration of a blue and yellow notes app interface",
     "tags": [
       "JavaScript",
       "LocalStorage",

@@ -1,16 +1,14 @@
 ---
-title: "SAMPLE - Reflections After Joining a Design Contest"
-description: "SAMPLE - A sample piece about lessons from a design competition: process, feedback, and the courage to try."
+title: "Reflections After Joining a Design Contest"
+description: "A piece about lessons from a design competition: process, feedback, and the courage to try."
 pubDate: 2026-06-20
 category: "Experiences"
 tags: ["design", "contest", "reflection"]
 cover: "../../assets/uploads/contoh-blog-3.jpg"
-coverAlt: "Illustration of a creative workspace with colorful geometric shapes (SAMPLE)"
+coverAlt: "Illustration of a creative workspace with colorful geometric shapes"
 featured: false
 draft: false
 ---
-
-> **Note:** This post is a **SAMPLE** and not a real experience. Use it as inspiration for the format, then write your own story.
 
 ## At first, I just wanted to try
 

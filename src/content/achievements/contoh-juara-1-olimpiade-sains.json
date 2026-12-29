@@ -10,10 +10,10 @@
   "featured": true,
   "draft": false,
   "en": {
-    "title": "SAMPLE - 1st Place, School-Level Science Olympiad",
+    "title": "1st Place, School-Level Science Olympiad",
     "rank": "1st Place",
-    "organizer": "Sample Nusantara High School (SAMPLE)",
-    "imageAlt": "Colorful illustration of a gold trophy on a podium (SAMPLE)",
-    "summary": "SAMPLE - This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
+    "organizer": "Nusantara High School",
+    "imageAlt": "Colorful illustration of a gold trophy on a podium",
+    "summary": "This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
   }
 }

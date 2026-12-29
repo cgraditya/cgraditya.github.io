@@ -1,16 +1,14 @@
 ---
-title: "SAMPLE - Learning to Build My First Website with Astro"
-description: "SAMPLE - A sample note about the first steps to building a static website: setting up a project, writing pages, and publishing them."
+title: "Learning to Build My First Website with Astro"
+description: "A note about the first steps to building a static website: setting up a project, writing pages, and publishing them."
 pubDate: 2026-11-02
 category: "Learning Notes"
 tags: ["astro", "web", "beginner"]
 cover: "../../assets/uploads/contoh-blog-1.jpg"
-coverAlt: "Illustration of a laptop and a coffee mug in orange (SAMPLE)"
+coverAlt: "Illustration of a laptop and a coffee mug in orange"
 featured: true
 draft: false
 ---
-
-> **Note:** This post is a **SAMPLE** to show how the blog works. Replace its content with your own writing or delete it in Pages CMS.
 
 ## Why start with a static website?
 

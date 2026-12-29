@@ -14,13 +14,13 @@
   "featured": false,
   "draft": false,
   "en": {
-    "name": "SAMPLE - Introduction to Astro for Static Websites",
-    "platform": "Sample Documentation",
+    "name": "Introduction to Astro for Static Websites",
+    "platform": "Documentation",
     "skills": [
       "Astro",
       "Markdown",
       "Components"
     ],
-    "description": "SAMPLE - Learning to build static pages, components, and manage content with Markdown."
+    "description": "Learning to build static pages, components, and manage content with Markdown."
   }
 }

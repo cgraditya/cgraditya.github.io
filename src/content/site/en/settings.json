@@ -18,7 +18,7 @@
     { "label": "Contact", "href": "/en/contact/" }
   ],
   "footer": {
-    "tagline": "A space for notes and work by a student. (SAMPLE — replace this tagline in Site Settings.)",
+    "tagline": "A space for notes and work by a student.",
     "navTitle": "Explore",
     "socialTitle": "Connect",
     "credit": "Built with Astro. Content managed with Pages CMS.",

@@ -14,13 +14,13 @@
   "featured": false,
   "draft": false,
   "en": {
-    "name": "SAMPLE - Creative Writing for Students",
-    "platform": "Sample Literacy Space",
+    "name": "Creative Writing for Students",
+    "platform": "Literacy Space",
     "skills": [
       "Writing",
       "Editing",
       "Storytelling"
     ],
-    "description": "SAMPLE - Practice writing short stories, editing your own work, and communicating ideas clearly."
+    "description": "Practice writing short stories, editing your own work, and communicating ideas clearly."
   }
 }

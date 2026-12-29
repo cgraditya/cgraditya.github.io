@@ -10,10 +10,10 @@
   "featured": true,
   "draft": false,
   "en": {
-    "title": "SAMPLE - 2nd Place, Provincial Student Programming Competition",
+    "title": "2nd Place, Provincial Student Programming Competition",
     "rank": "2nd Place",
-    "organizer": "Sample Education Office (SAMPLE)",
-    "imageAlt": "Illustration of a laptop screen with a trophy on top (SAMPLE)",
-    "summary": "SAMPLE - This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
+    "organizer": "Education Office",
+    "imageAlt": "Illustration of a laptop screen with a trophy on top",
+    "summary": "This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
   }
 }

@@ -9,8 +9,8 @@
   "featured": true,
   "draft": false,
   "en": {
-    "title": "SAMPLE - Web Programming Basics Certificate",
-    "issuer": "Sample Learning Platform (SAMPLE)",
-    "imageAlt": "Illustration of a sample teal certificate with an award ribbon (SAMPLE)"
+    "title": "Web Programming Basics Certificate",
+    "issuer": "Learning Platform",
+    "imageAlt": "Illustration of a teal certificate with an award ribbon"
   }
 }

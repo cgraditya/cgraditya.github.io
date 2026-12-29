@@ -3,10 +3,10 @@
     "eyebrow": "Personal portfolio — 2026",
     "greeting": "Hello, I'm",
     "headline": "Learning, creating, and growing.",
-    "intro": "A 10th grade high school student exploring design, programming, and business. (SAMPLE — replace with your own story on the Home page.)",
-    "tagline": "One small step every day to understand how the digital world works. (SAMPLE)",
+    "intro": "A 10th grade high school student exploring design, programming, and business.",
+    "tagline": "One small step every day to understand how the digital world works.",
     "photo": "../../../assets/uploads/contoh-foto-profil.jpg",
-    "photoAlt": "Colorful illustration of a portrait (SAMPLE)",
+    "photoAlt": "Colorful illustration of a portrait",
     "primaryCta": { "label": "View portfolio", "href": "/en/projects/" },
     "secondaryCta": { "label": "Read the blog", "href": "/en/blog/" },
     "statusLabel": "Current status",
@@ -22,8 +22,8 @@
     "eyebrow": "Short intro",
     "title": "A student who enjoys trying new things.",
     "paragraphs": [
-      "I'm cgraditya, a 10th grade high school student interested in design, programming, and business. (SAMPLE — replace with your own story.)",
-      "This page is where I document my learning process: achievements, certificates, courses, projects, and notes from the journey. (SAMPLE)"
+      "I'm cgraditya, a 10th grade high school student interested in design, programming, and business.",
+      "This page is where I document my learning process: achievements, certificates, courses, projects, and notes from the journey."
     ],
     "linkLabel": "Get to know me better",
     "linkHref": "/en/about/"
@@ -31,13 +31,13 @@
   "achievements": {
     "eyebrow": "Featured achievements",
     "title": "Three achievements I'm proud of.",
-    "description": "Pick up to three achievements with the \"Featured\" switch on the Achievements page. All data below is still SAMPLE.",
+    "description": "Pick up to three achievements with the \"Featured\" switch on the Achievements page.",
     "linkLabel": "See all achievements"
   },
   "blog": {
     "eyebrow": "Latest notes",
     "title": "Writing from my learning journey.",
-    "description": "Notes on what I learn, try, and think about. All posts below are still SAMPLE.",
+    "description": "Notes on what I learn, try, and think about.",
     "linkLabel": "See all posts"
   }
 }

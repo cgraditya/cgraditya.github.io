@@ -10,10 +10,10 @@
   "featured": true,
   "draft": false,
   "en": {
-    "title": "SAMPLE - City-Level Poster Design Contest Finalist",
+    "title": "City-Level Poster Design Contest Finalist",
     "rank": "Finalist",
-    "organizer": "Sample Creative Community (SAMPLE)",
-    "imageAlt": "Illustration of a star-themed poster on a purple background (SAMPLE)",
-    "summary": "SAMPLE - This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
+    "organizer": "Creative Community",
+    "imageAlt": "Illustration of a star-themed poster on a purple background",
+    "summary": "This data is only a visual illustration. Replace it with your real achievement or delete it in Pages CMS."
   }
 }
