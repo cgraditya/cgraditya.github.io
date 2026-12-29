@@ -35,7 +35,7 @@
     "groups": [
       {
         "category": "Pemrograman",
-        "items": ["HTML & CSS", "JavaScript (dasar)", "Astro (dasar)", "Logic gate", "HDL (dasar)"]
+        "items": ["HDL", "C/C++", "Logic gate"]
       },
       {
         "category": "Engineering",

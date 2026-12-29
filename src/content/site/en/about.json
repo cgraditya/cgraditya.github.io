@@ -35,7 +35,7 @@
     "groups": [
       {
         "category": "Programming",
-        "items": ["HTML & CSS", "JavaScript (basics)", "Astro (basics)", "Logic gates", "HDL (basics)"]
+        "items": ["HDL", "C/C++", "Logic gates"]
       },
       {
         "category": "Engineering",
