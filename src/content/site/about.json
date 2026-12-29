@@ -19,16 +19,12 @@
     "title": "Hal yang sedang saya kejar.",
     "items": [
       {
-        "title": "Desain",
-        "description": "Tertarik pada tampilan yang sederhana, rapi, dan mudah dipakai."
+        "title": "Engineering",
+        "description": ""
       },
       {
         "title": "Pemrograman",
-        "description": "Belajar membangun website dan memahami cara kerja kode."
-      },
-      {
-        "title": "Bisnis",
-        "description": "Penasaran bagaimana sebuah ide bisa memberi manfaat bagi orang lain."
+        "description": ""
       }
     ]
   },
@@ -38,16 +34,16 @@
     "description": "",
     "groups": [
       {
-        "category": "Desain",
-        "items": ["Dasar tipografi", "Layout & grid", "Figma (dasar)"]
+        "category": "Pemrograman",
+        "items": ["HTML & CSS", "JavaScript (dasar)", "Astro (dasar)", "Logic gate", "HDL (dasar)"]
       },
       {
-        "category": "Pemrograman",
-        "items": ["HTML & CSS", "JavaScript (dasar)", "Astro (dasar)"]
+        "category": "Engineering",
+        "items": ["Kelistrikan dasar", "Elektronika dasar", "Breadboard & multimeter", "Arduino / ESP32 (dasar)"]
       },
       {
         "category": "Lainnya",
-        "items": ["Menulis catatan", "Presentasi", "Bahasa Inggris (belajar)"]
+        "items": ["Matematika & fisika", "Bahasa Inggris teknis", "Menulis catatan"]
       }
     ]
   },

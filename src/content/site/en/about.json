@@ -19,16 +19,12 @@
     "title": "Things I'm currently chasing.",
     "items": [
       {
-        "title": "Design",
-        "description": "Interested in looks that are simple, neat, and easy to use."
+        "title": "Engineering",
+        "description": ""
       },
       {
         "title": "Programming",
-        "description": "Learning to build websites and understand how code works."
-      },
-      {
-        "title": "Business",
-        "description": "Curious about how an idea can benefit other people."
+        "description": ""
       }
     ]
   },
@@ -38,16 +34,16 @@
     "description": "",
     "groups": [
       {
-        "category": "Design",
-        "items": ["Typography basics", "Layout & grid", "Figma (basics)"]
+        "category": "Programming",
+        "items": ["HTML & CSS", "JavaScript (basics)", "Astro (basics)", "Logic gates", "HDL (basics)"]
       },
       {
-        "category": "Programming",
-        "items": ["HTML & CSS", "JavaScript (basics)", "Astro (basics)"]
+        "category": "Engineering",
+        "items": ["Electrical basics", "Electronics basics", "Breadboard & multimeter", "Arduino / ESP32 (basics)"]
       },
       {
         "category": "Other",
-        "items": ["Note-taking", "Presentations", "English (learning)"]
+        "items": ["Math & physics", "Technical English", "Note-taking"]
       }
     ]
   },
