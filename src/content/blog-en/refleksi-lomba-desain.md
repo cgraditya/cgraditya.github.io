@@ -4,7 +4,7 @@ description: "A piece about lessons from a design competition: process, feedback
 pubDate: 2026-06-20
 category: "Experiences"
 tags: ["design", "contest", "reflection"]
-cover: "../../assets/uploads/contoh-blog-3.jpg"
+cover: "../../assets/uploads/blog-3.jpg"
 coverAlt: "Illustration of a creative workspace with colorful geometric shapes"
 featured: false
 draft: false

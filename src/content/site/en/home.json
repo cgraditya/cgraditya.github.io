@@ -5,7 +5,7 @@
     "headline": "Learning, creating, and growing.",
     "intro": "A 10th grade high school student exploring design, programming, and business.",
     "tagline": "One small step every day to understand how the digital world works.",
-    "photo": "../../../assets/uploads/contoh-foto-profil.jpg",
+    "photo": "../../../assets/uploads/foto-profil.jpg",
     "photoAlt": "Colorful illustration of a portrait",
     "primaryCta": { "label": "View portfolio", "href": "/en/projects/" },
     "secondaryCta": { "label": "Read the blog", "href": "/en/blog/" },

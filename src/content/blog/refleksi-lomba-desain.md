@@ -1,16 +1,14 @@
 ---
-title: "CONTOH — Refleksi Setelah Mengikuti Lomba Desain"
-description: "CONTOH — Tulisan contoh tentang pelajaran yang bisa diambil dari sebuah kompetisi desain: proses, umpan balik, dan keberanian mencoba."
+title: "Refleksi Setelah Mengikuti Lomba Desain"
+description: "Tulisan tentang pelajaran yang bisa diambil dari sebuah kompetisi desain: proses, umpan balik, dan keberanian mencoba."
 pubDate: 2026-06-20
 category: "Pengalaman"
 tags: ["desain", "lomba", "refleksi"]
-cover: "../../assets/uploads/contoh-blog-3.jpg"
-coverAlt: "Ilustrasi meja kerja kreatif dengan bentuk-bentuk geometris berwarna (CONTOH)"
+cover: "../../assets/uploads/blog-3.jpg"
+coverAlt: "Ilustrasi meja kerja kreatif dengan bentuk-bentuk geometris berwarna"
 featured: false
 draft: false
 ---
-
-> **Catatan:** Artikel ini adalah **CONTOH** dan bukan catatan pengalaman nyata. Gunakan sebagai inspirasi format, lalu tulis ceritamu sendiri.
 
 ## Awalnya hanya ingin mencoba
 

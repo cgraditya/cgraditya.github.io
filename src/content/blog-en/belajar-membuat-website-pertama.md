@@ -4,7 +4,7 @@ description: "A note about the first steps to building a static website: setting
 pubDate: 2026-11-02
 category: "Learning Notes"
 tags: ["astro", "web", "beginner"]
-cover: "../../assets/uploads/contoh-blog-1.jpg"
+cover: "../../assets/uploads/blog-1.jpg"
 coverAlt: "Illustration of a laptop and a coffee mug in orange"
 featured: true
 draft: false

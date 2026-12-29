@@ -1,9 +1,9 @@
 {
-  "title": "CONTOH — Aplikasi Catatan Belajar Sederhana",
-  "description": "CONTOH — Eksperimen membuat daftar catatan dengan fitur tambah, centang selesai, dan penyimpanan lokal di browser.",
-  "image": "../../assets/uploads/contoh-proyek-2.jpg",
-  "imageAlt": "Ilustrasi antarmuka aplikasi catatan berwarna biru dan kuning (CONTOH)",
-  "url": "https://example.com/proyek/contoh-catatan",
+  "title": "Aplikasi Catatan Belajar Sederhana",
+  "description": "Eksperimen membuat daftar catatan dengan fitur tambah, centang selesai, dan penyimpanan lokal di browser.",
+  "image": "../../assets/uploads/proyek-2.jpg",
+  "imageAlt": "Ilustrasi antarmuka aplikasi catatan berwarna biru dan kuning",
+  "url": "https://example.com/proyek/catatan",
   "tags": [
     "JavaScript",
     "LocalStorage",

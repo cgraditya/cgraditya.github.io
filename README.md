@@ -88,6 +88,7 @@ Perintah lain:
 ├── .pages.yml                  # Pengaturan Pages CMS (label bahasa Indonesia)
 ├── astro.config.mjs            # Pengaturan Astro (alamat situs, sitemap)
 ├── netlify.toml                # Pengaturan deploy Netlify
+├── vercel.json                 # Pengaturan deploy Vercel (pengalihan alamat artikel lama)
 ├── package.json                # Daftar perintah & kebutuhan proyek
 ├── docs/readme/                # Banner header & logo README (versi terang & gelap)
 ├── public/                     # Favicon & gambar bagikan bawaan
@@ -133,23 +134,23 @@ Semua teks yang tampil di website diambil dari file di `src/content/`, jadi tida
 
 ---
 
-## 3. Mengganti konten CONTOH dengan data asli
+## 3. Mengganti konten bawaan dengan data asli
 
-Saat ini website berisi **data contoh** agar tampilan bisa langsung dilihat. Data yang sudah asli: nama `cgraditya`, email `cgraditya@gmail.com`, tautan GitHub, dan tautan repositori. **Selain itu masih CONTOH** dan perlu diganti atau dihapus sebelum website dibagikan:
+Saat ini website berisi **data ilustrasi** agar tampilan bisa langsung dilihat. Data yang sudah asli: nama `cgraditya`, email `cgraditya@gmail.com`, tautan GitHub, dan tautan repositori. **Selain itu perlu diganti atau dihapus** sebelum website dibagikan:
 
 - [ ] Teks sambutan, tagline, dan intro di Beranda (pilih satu tagline, atau tulis sendiri).
 - [ ] Cerita diri, minat & cita-cita, skill, dan timeline di Tentang.
 - [ ] Teks pembuka di halaman Kontak.
 - [ ] Media sosial **Instagram** dan **TikTok** — ganti tautan dan nama akunnya, atau hapus item-nya bila belum punya.
 - [ ] Tagline footer.
-- [ ] **Hapus semua entri contoh** di Prestasi, Sertifikat, Kursus, Proyek, dan Blog, lalu ganti dengan milikmu. (Halaman yang kosong akan menampilkan pesan rapi "Konten belum tersedia".)
-- [ ] File gambar contoh di `src/assets/uploads/` (nama file diawali `contoh-`) dan `public/og-default.jpg` bila ingin gambar bagikan sendiri.
-- [ ] Foto profil dan foto tentang masih berupa ilustrasi contoh — ganti dengan foto asli (atau kosongkan agar tampil kotak placeholder).
-- [ ] Semua teks versi **English** juga masih berisi contoh berlabel `SAMPLE` (di `src/content/site/en/`, kolom `en` pada entri, dan `src/content/blog-en/`). Ganti dengan terjemahanmu sendiri, atau biarkan kosong agar versi English memakai teks Indonesia.
+- [ ] **Hapus semua entri bawaan** di Prestasi, Sertifikat, Kursus, Proyek, dan Blog, lalu ganti dengan milikmu. (Halaman yang kosong akan menampilkan pesan rapi "Konten belum tersedia".)
+- [ ] File gambar ilustrasi di `src/assets/uploads/` (mis. `foto-profil.jpg`, `sertifikat-1.jpg`) dan `public/og-default.jpg` bila ingin gambar bagikan sendiri.
+- [ ] Foto profil dan foto tentang masih berupa ilustrasi — ganti dengan foto asli (atau kosongkan agar tampil kotak placeholder).
+- [ ] Semua teks versi **English** juga masih berisi terjemahan contoh (di `src/content/site/en/`, kolom `en` pada entri, dan `src/content/blog-en/`). Ganti dengan terjemahanmu sendiri, atau biarkan kosong agar versi English memakai teks Indonesia.
 
 **Jaga privasi:** jangan pernah mencantumkan alamat rumah, nomor HP, tanggal lahir lengkap, atau NIS di website maupun di gambar sertifikat. Halaman Kontak sudah berisi catatan privasi untuk pengunjung.
 
-Cara menghapus entri contoh: buka koleksinya di Pages CMS → pilih entri → tombol hapus (ikon tempat sampah / menu tiga titik) → konfirmasi. Bisa juga menghapus file `contoh-*.json` / `contoh-*.md` lewat editor teks. Untuk artikel blog contoh, hapus juga file pasangannya di `src/content/blog-en/` (nama file sama). Jangan hapus file `.gitkeep` dan jangan hapus folder koleksinya.
+Cara menghapus entri bawaan: buka koleksinya di Pages CMS → pilih entri → tombol hapus (ikon tempat sampah / menu tiga titik) → konfirmasi. Bisa juga menghapus file JSON di folder koleksi masing-masing atau file Markdown di `src/content/blog/` lewat editor teks. Untuk artikel blog, hapus juga file pasangannya di `src/content/blog-en/` (nama file sama). Jangan hapus file `.gitkeep` dan jangan hapus folder koleksinya.
 
 ---
 
@@ -373,7 +374,7 @@ Tombol `ID | EN` di header membawa pengunjung ke halaman padanan di bahasa lain 
 
 - **Teks halaman** (Beranda, Tentang, Kontak, 404, judul halaman daftar, menu, footer, label antarmuka, SEO) ada di `src/content/site/en/` — file JSON terpisah dengan nama yang sama seperti versi Indonesia. Identitas (nama, monogram, email, media sosial, tautan repo, alamat website) tetap memakai satu sumber di **Identitas & Tampilan**.
 - **Prestasi, Sertifikat, Kursus, Proyek:** satu file JSON untuk dua bahasa. Isi bagian **Terjemahan English (opsional)** (`title`, `rank`, `organizer`, `summary`, `issuer`, `description`, `imageAlt`, `tags`, `skills`, dst. sesuai koleksinya). Kolom English yang dikosongkan otomatis memakai teks Indonesia. Tingkat prestasi diterjemahkan lewat **Teks antarmuka → Nama tingkat prestasi** di menu English.
-- **Blog:** artikel English ditulis sebagai file Markdown terpisah di `src/content/blog-en/` (menu **Blog (English)** di CMS) dengan **nama file yang sama** seperti artikel Indonesia di `src/content/blog/`. Bila pasangannya belum ada, atau masih berstatus draft saat build produksi, versi English menampilkan artikel Indonesia agar tautan bahasa tidak rusak. Artikel contoh yang berstatus draft (Indonesia maupun English) tidak ikut tampil di website, RSS, maupun sitemap.
+- **Blog:** artikel English ditulis sebagai file Markdown terpisah di `src/content/blog-en/` (menu **Blog (English)** di CMS) dengan **nama file yang sama** seperti artikel Indonesia di `src/content/blog/`. Bila pasangannya belum ada, atau masih berstatus draft saat build produksi, versi English menampilkan artikel Indonesia agar tautan bahasa tidak rusak. Artikel berstatus draft (Indonesia maupun English) tidak ikut tampil di website, RSS, maupun sitemap.
 - **Tanggal, waktu baca, pencarian, dan filter** otomatis mengikuti bahasa halaman (`id-ID` atau `en-US`).
 - **Menyimpan pilihan bahasa:** saat tombol `ID` atau `EN` diklik, pilihan disimpan di `localStorage` dengan kunci `bahasa`. Pengunjung yang memilih English akan diarahkan otomatis ke halaman `/en/...` saat membuka alamat Indonesia; tautan `/en/...` tetap bisa dibuka langsung kapan saja.
 - **SEO:** setiap halaman punya `hreflang` untuk `id`, `en`, dan `x-default`, `og:locale` sesuai bahasa, serta RSS terpisah (`/rss.xml` dan `/en/rss.xml`). Sitemap memuat kedua bahasa.

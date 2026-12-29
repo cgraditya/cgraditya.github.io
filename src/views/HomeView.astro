@@ -57,9 +57,9 @@ const jsonLd = [
     image: hero.photo
       ? urlAbsolut(settings.url, hero.photo.src)
       : urlAbsolut(settings.url, '/og-default.jpg'),
-    // Akun berlabel CONTOH tidak dimasukkan agar data terstruktur tetap akurat.
+    // Hanya tautan http(s) yang dijadikan profil publik.
     sameAs: settings.socials
-      .filter((sosial) => isHttpUrl(sosial.url) && !/contoh/i.test(sosial.label))
+      .filter((sosial) => isHttpUrl(sosial.url))
       .map((sosial) => sosial.url),
   },
 ];

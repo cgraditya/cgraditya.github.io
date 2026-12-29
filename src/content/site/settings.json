@@ -25,13 +25,13 @@
   ],
   "socials": [
     {
-      "label": "Instagram (CONTOH)",
+      "label": "Instagram",
       "url": "https://www.instagram.com/cgraditya/",
       "icon": "instagram",
       "handle": "@cgraditya"
     },
     {
-      "label": "TikTok (CONTOH)",
+      "label": "TikTok",
       "url": "https://www.tiktok.com/@cgraditya",
       "icon": "tiktok",
       "handle": "@cgraditya"
@@ -50,7 +50,7 @@
     }
   ],
   "footer": {
-    "tagline": "Ruang catatan dan karya seorang pelajar. (CONTOH — ganti tagline ini di Pengaturan Situs.)",
+    "tagline": "Ruang catatan dan karya seorang pelajar.",
     "navTitle": "Jelajahi",
     "socialTitle": "Terhubung",
     "credit": "Dibangun dengan Astro. Konten dikelola lewat Pages CMS.",

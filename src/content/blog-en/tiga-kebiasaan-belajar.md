@@ -4,7 +4,7 @@ description: "A note about simple habits that help keep the motivation to learn 
 pubDate: 2026-09-14
 category: "Habits"
 tags: ["learning", "productivity", "notes"]
-cover: "../../assets/uploads/contoh-blog-2.jpg"
+cover: "../../assets/uploads/blog-2.jpg"
 coverAlt: "Illustration of a colorful checklist on a teal desk"
 featured: false
 draft: false

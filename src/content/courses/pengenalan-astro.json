@@ -1,6 +1,6 @@
 {
-  "name": "CONTOH — Pengenalan Astro untuk Website Statis",
-  "platform": "Dokumentasi Contoh",
+  "name": "Pengenalan Astro untuk Website Statis",
+  "platform": "Dokumentasi",
   "status": "completed",
   "startDate": "2025-05-01",
   "endDate": "2025-05-30",
@@ -9,8 +9,8 @@
     "Markdown",
     "Komponen"
   ],
-  "description": "CONTOH — Belajar membuat halaman statis, komponen, dan mengelola konten dengan Markdown.",
-  "url": "https://example.com/kursus/contoh-astro",
+  "description": "Belajar membuat halaman statis, komponen, dan mengelola konten dengan Markdown.",
+  "url": "https://example.com/kursus/astro",
   "featured": false,
   "draft": false,
   "en": {

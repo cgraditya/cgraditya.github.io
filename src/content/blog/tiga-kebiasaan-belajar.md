@@ -1,16 +1,14 @@
 ---
-title: "CONTOH — Tiga Kebiasaan Kecil agar Konsisten Belajar"
-description: "CONTOH — Catatan contoh tentang kebiasaan sederhana yang membantu menjaga semangat belajar di sela jadwal sekolah."
+title: "Tiga Kebiasaan Kecil agar Konsisten Belajar"
+description: "Catatan tentang kebiasaan sederhana yang membantu menjaga semangat belajar di sela jadwal sekolah."
 pubDate: 2026-09-14
 category: "Kebiasaan"
 tags: ["belajar", "produktivitas", "catatan"]
-cover: "../../assets/uploads/contoh-blog-2.jpg"
-coverAlt: "Ilustrasi daftar centang berwarna-warni di atas meja hijau toska (CONTOH)"
+cover: "../../assets/uploads/blog-2.jpg"
+coverAlt: "Ilustrasi daftar centang berwarna-warni di atas meja hijau toska"
 featured: false
 draft: false
 ---
-
-> **Catatan:** Artikel ini adalah **CONTOH**. Isinya bukan pengalaman nyata penulis dan hanya dipakai untuk mendemokan tampilan blog.
 
 ## 1. Menyiapkan waktu yang kecil, bukan yang sempurna
 

@@ -85,7 +85,7 @@ const EN_KE_ID: Record<string, string> = Object.fromEntries(
 
 /**
  * Alamat padanan di bahasa tujuan untuk path saat ini.
- * Contoh: /tentang/ -> /en/about/, /en/blog/artikel/ -> /blog/artikel/.
+ * Misalnya: /tentang/ -> /en/about/, /en/blog/artikel/ -> /blog/artikel/.
  */
 export function rutePadanan(pathname: string, target: Bahasa): string {
   const p = rapikanPath(pathname);

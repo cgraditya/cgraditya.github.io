@@ -1,12 +1,12 @@
 {
-  "title": "CONTOH — Juara 1 Olimpiade Sains Tingkat Sekolah",
+  "title": "Juara 1 Olimpiade Sains Tingkat Sekolah",
   "level": "Sekolah",
   "rank": "Juara 1",
-  "organizer": "SMA Contoh Nusantara (CONTOH)",
+  "organizer": "SMA Nusantara",
   "year": 2026,
-  "image": "../../assets/uploads/contoh-prestasi-1.jpg",
-  "imageAlt": "Ilustrasi piala emas berwarna di atas podium (CONTOH)",
-  "summary": "CONTOH — Data ini hanya ilustrasi tampilan. Ganti dengan prestasi aslimu atau hapus melalui Pages CMS.",
+  "image": "../../assets/uploads/prestasi-1.jpg",
+  "imageAlt": "Ilustrasi piala emas berwarna di atas podium",
+  "summary": "Data ini hanya ilustrasi tampilan. Ganti dengan prestasi aslimu atau hapus melalui Pages CMS.",
   "featured": true,
   "draft": false,
   "en": {

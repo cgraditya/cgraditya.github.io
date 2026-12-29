@@ -1,0 +1,16 @@
+{
+  "redirects": [
+    { "source": "/blog/contoh-belajar-membuat-website-pertama", "destination": "/blog/belajar-membuat-website-pertama/", "permanent": true },
+    { "source": "/blog/contoh-belajar-membuat-website-pertama/", "destination": "/blog/belajar-membuat-website-pertama/", "permanent": true },
+    { "source": "/blog/contoh-tiga-kebiasaan-belajar", "destination": "/blog/tiga-kebiasaan-belajar/", "permanent": true },
+    { "source": "/blog/contoh-tiga-kebiasaan-belajar/", "destination": "/blog/tiga-kebiasaan-belajar/", "permanent": true },
+    { "source": "/blog/contoh-refleksi-lomba-desain", "destination": "/blog/refleksi-lomba-desain/", "permanent": true },
+    { "source": "/blog/contoh-refleksi-lomba-desain/", "destination": "/blog/refleksi-lomba-desain/", "permanent": true },
+    { "source": "/en/blog/contoh-belajar-membuat-website-pertama", "destination": "/en/blog/belajar-membuat-website-pertama/", "permanent": true },
+    { "source": "/en/blog/contoh-belajar-membuat-website-pertama/", "destination": "/en/blog/belajar-membuat-website-pertama/", "permanent": true },
+    { "source": "/en/blog/contoh-tiga-kebiasaan-belajar", "destination": "/en/blog/tiga-kebiasaan-belajar/", "permanent": true },
+    { "source": "/en/blog/contoh-tiga-kebiasaan-belajar/", "destination": "/en/blog/tiga-kebiasaan-belajar/", "permanent": true },
+    { "source": "/en/blog/contoh-refleksi-lomba-desain", "destination": "/en/blog/refleksi-lomba-desain/", "permanent": true },
+    { "source": "/en/blog/contoh-refleksi-lomba-desain/", "destination": "/en/blog/refleksi-lomba-desain/", "permanent": true }
+  ]
+}

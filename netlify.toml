@@ -5,3 +5,41 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Alamat artikel lama dialihkan ke alamat barunya.
+[[redirects]]
+  from = "/blog/contoh-belajar-membuat-website-pertama"
+  to = "/blog/belajar-membuat-website-pertama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/contoh-tiga-kebiasaan-belajar"
+  to = "/blog/tiga-kebiasaan-belajar/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/blog/contoh-refleksi-lomba-desain"
+  to = "/blog/refleksi-lomba-desain/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/blog/contoh-belajar-membuat-website-pertama"
+  to = "/en/blog/belajar-membuat-website-pertama/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/blog/contoh-tiga-kebiasaan-belajar"
+  to = "/en/blog/tiga-kebiasaan-belajar/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/en/blog/contoh-refleksi-lomba-desain"
+  to = "/en/blog/refleksi-lomba-desain/"
+  status = 301
+  force = true
+

@@ -1,6 +1,6 @@
 ---
-title: "CONTOH — Draf: Rencana Belajar Semester Depan"
-description: "CONTOH — Artikel draf untuk menguji fitur draft. Artikel ini tidak tampil di website hasil build produksi."
+title: "Draf: Rencana Belajar Semester Depan"
+description: "Artikel draf untuk menguji fitur draft. Artikel ini tidak tampil di website hasil build produksi."
 pubDate: 2026-12-01
 category: "Rencana"
 tags: ["rencana", "belajar"]
@@ -8,7 +8,7 @@ featured: false
 draft: true
 ---
 
-> **Catatan:** Ini adalah **CONTOH DRAF**. Saat website di-build untuk produksi, artikel dengan `draft: true` otomatis disembunyikan dari daftar blog, beranda, RSS, dan sitemap.
+> **Catatan:** Saat website di-build untuk produksi, artikel dengan `draft: true` otomatis disembunyikan dari daftar blog, beranda, RSS, dan sitemap.
 
 ## Rencana yang ingin saya coba
 

@@ -1,16 +1,14 @@
 ---
-title: "CONTOH — Belajar Membuat Website Pertama dengan Astro"
-description: "CONTOH — Catatan contoh tentang langkah awal membangun website statis: menyiapkan proyek, menulis halaman, lalu menerbitkannya."
+title: "Belajar Membuat Website Pertama dengan Astro"
+description: "Catatan tentang langkah awal membangun website statis: menyiapkan proyek, menulis halaman, lalu menerbitkannya."
 pubDate: 2026-11-02
 category: "Catatan Belajar"
 tags: ["astro", "web", "pemula"]
-cover: "../../assets/uploads/contoh-blog-1.jpg"
-coverAlt: "Ilustrasi laptop dan cangkir kopi berwarna oranye (CONTOH)"
+cover: "../../assets/uploads/blog-1.jpg"
+coverAlt: "Ilustrasi laptop dan cangkir kopi berwarna oranye"
 featured: true
 draft: false
 ---
-
-> **Catatan:** Artikel ini adalah **CONTOH** untuk memperlihatkan cara kerja blog. Ganti isinya dengan tulisanmu sendiri atau hapus lewat Pages CMS.
 
 ## Kenapa mulai dari website statis?
 

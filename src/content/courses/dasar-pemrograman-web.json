@@ -1,6 +1,6 @@
 {
-  "name": "CONTOH — Dasar Pemrograman Web (HTML, CSS, JavaScript)",
-  "platform": "Platform Belajar Contoh",
+  "name": "Dasar Pemrograman Web (HTML, CSS, JavaScript)",
+  "platform": "Platform Belajar",
   "status": "completed",
   "startDate": "2026-01-10",
   "endDate": "2026-03-15",
@@ -9,8 +9,8 @@
     "CSS",
     "JavaScript"
   ],
-  "description": "CONTOH — Kursus pengantar untuk memahami struktur halaman, styling, dan interaksi dasar di browser.",
-  "url": "https://example.com/kursus/contoh-web",
+  "description": "Kursus pengantar untuk memahami struktur halaman, styling, dan interaksi dasar di browser.",
+  "url": "https://example.com/kursus/web",
   "featured": true,
   "draft": false,
   "en": {

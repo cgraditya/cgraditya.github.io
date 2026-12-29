@@ -1,6 +1,6 @@
 {
-  "name": "CONTOH — Menulis Kreatif untuk Pelajar",
-  "platform": "Ruang Literasi Contoh",
+  "name": "Menulis Kreatif untuk Pelajar",
+  "platform": "Ruang Literasi",
   "status": "completed",
   "startDate": "2025-08-05",
   "endDate": "2025-09-20",
@@ -9,8 +9,8 @@
     "Editing",
     "Storytelling"
   ],
-  "description": "CONTOH — Latihan menulis cerita pendek, menyunting tulisan sendiri, dan menyampaikan ide dengan jelas.",
-  "url": "https://example.com/kursus/contoh-menulis",
+  "description": "Latihan menulis cerita pendek, menyunting tulisan sendiri, dan menyampaikan ide dengan jelas.",
+  "url": "https://example.com/kursus/menulis",
   "featured": false,
   "draft": false,
   "en": {

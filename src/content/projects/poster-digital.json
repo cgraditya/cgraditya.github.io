@@ -1,9 +1,9 @@
 {
-  "title": "CONTOH — Seri Poster Digital Kampanye Sekolah",
-  "description": "CONTOH — Tiga poster bertema kebiasaan membaca yang dibuat untuk latihan menyusun hierarki visual, tipografi, dan warna.",
-  "image": "../../assets/uploads/contoh-proyek-3.jpg",
-  "imageAlt": "Ilustrasi tiga poster berwarna di atas dinding krem (CONTOH)",
-  "url": "https://example.com/proyek/contoh-poster",
+  "title": "Seri Poster Digital Kampanye Sekolah",
+  "description": "Tiga poster bertema kebiasaan membaca yang dibuat untuk latihan menyusun hierarki visual, tipografi, dan warna.",
+  "image": "../../assets/uploads/proyek-3.jpg",
+  "imageAlt": "Ilustrasi tiga poster berwarna di atas dinding krem",
+  "url": "https://example.com/proyek/poster",
   "tags": [
     "Desain",
     "Figma",

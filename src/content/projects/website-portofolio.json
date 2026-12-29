@@ -1,8 +1,8 @@
 {
-  "title": "CONTOH — Website Portofolio Pribadi",
-  "description": "CONTOH — Situs yang sedang Anda lihat ini: portofolio statis dengan mode terang/gelap, blog, galeri sertifikat, dan pengelolaan konten lewat Pages CMS.",
-  "image": "../../assets/uploads/contoh-proyek-1.jpg",
-  "imageAlt": "Ilustrasi tampilan halaman portofolio di dalam jendela peramban (CONTOH)",
+  "title": "Website Portofolio Pribadi",
+  "description": "Situs yang sedang Anda lihat ini: portofolio statis dengan mode terang/gelap, blog, galeri sertifikat, dan pengelolaan konten lewat Pages CMS.",
+  "image": "../../assets/uploads/proyek-1.jpg",
+  "imageAlt": "Ilustrasi tampilan halaman portofolio di dalam jendela peramban",
   "url": "https://cgraditya.github.io",
   "repoUrl": "https://github.com/cgraditya/cgraditya.github.io",
   "tags": [
