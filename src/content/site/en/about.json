@@ -6,9 +6,9 @@
     "eyebrow": "My story",
     "title": "A journey that is still long.",
     "paragraphs": [
-      "Replace it with your real story: when you first became interested in this field, what made you curious, and how you usually learn.",
-      "You can also describe your learning habits, the project you are working on, or what you want to learn next. It does not need to be long — what matters is that it is honest and true to your experience.",
-      "Every paragraph in this section can be edited, added, or removed in Pages CMS under the About page (English version)."
+      "My interest started with curiosity: how does a laptop actually work, and what is the \"magic\" behind electricity turning on and off? From there, I wanted to understand how things work, not just use them.",
+      "Right now I am learning two connected fields: programming and engineering. In programming, I am studying logic gates, HDL, and the basics of C/C++. In engineering, I am learning electrical and electronics basics, using a breadboard and multimeter, and trying microcontrollers such as Arduino/ESP32. I usually learn by trying things directly, writing down what works and what does not, and learning from it.",
+      "I use this website to document that learning process. Going forward, I want to build small projects that combine software and hardware, such as a digital circuit simulation in HDL or a sensor experiment with Arduino/ESP32. The journey is still long, and I want to take it step by step."
     ],
     "photo": "../../../assets/uploads/foto-tentang.jpg",
     "photoAlt": "Colorful illustration of a study desk",

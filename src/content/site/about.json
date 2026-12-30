@@ -6,9 +6,9 @@
     "eyebrow": "Cerita diri",
     "title": "Perjalanan yang masih panjang.",
     "paragraphs": [
-      "Ceritakan kisahmu: kapan kamu mulai tertarik pada bidang ini, apa yang membuatmu penasaran, dan bagaimana kamu biasa belajar.",
-      "Ceritakan juga kebiasaan belajarmu, proyek yang sedang kamu kerjakan, atau hal yang ingin kamu pelajari berikutnya. Tidak perlu panjang — yang penting jujur dan sesuai pengalamanmu.",
-      "Semua paragraf di bagian ini bisa diubah, ditambah, atau dihapus lewat Pages CMS pada menu Tentang."
+      "Ketertarikan saya bermula dari rasa penasaran: bagaimana sebuah laptop bisa bekerja, dan seperti apa \"sihir\" di balik listrik yang bisa mati dan hidup. Dari situ saya mulai ingin memahami cara kerjanya, bukan hanya menggunakannya.",
+      "Saat ini saya sedang belajar dua bidang yang saling berkaitan: pemrograman dan engineering. Di pemrograman, saya mempelajari logic gate, bahasa HDL, dan dasar C/C++. Di engineering, saya belajar dasar kelistrikan dan elektronika, menggunakan breadboard dan multimeter, serta mencoba mikrokontroler seperti Arduino/ESP32. Saya biasa belajar dengan mencoba langsung, mencatat apa yang berhasil dan gagal, lalu mempelajarinya lagi.",
+      "Website ini saya jadikan tempat mendokumentasikan proses belajar tersebut. Ke depannya, saya ingin membuat proyek-proyek kecil yang menggabungkan perangkat lunak dan perangkat keras, misalnya simulasi rangkaian digital dengan HDL atau eksperimen sensor menggunakan Arduino/ESP32. Perjalanan ini masih panjang, dan saya ingin menjalaninya langkah demi langkah."
     ],
     "photo": "../../assets/uploads/foto-tentang.jpg",
     "photoAlt": "Foto ilustrasi meja belajar berwarna",
