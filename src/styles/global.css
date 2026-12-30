@@ -1844,6 +1844,22 @@ a:focus-visible > .smart-image.is-grayscale .smart-image__img {
   background-color: var(--color-surface);
 }
 
+.lightbox__media--project {
+  display: grid;
+  place-items: center;
+  padding: 0.5rem;
+}
+
+.lightbox__img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 70dvh;
+  margin-inline: auto;
+  object-fit: contain;
+}
+
 .lightbox__meta {
   display: flex;
   flex-wrap: wrap;

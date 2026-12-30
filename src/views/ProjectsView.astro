@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/ui/PageHeader.astro';
 import EmptyState from '../components/ui/EmptyState.astro';
+import Icon from '../components/ui/Icon.astro';
 import ProjectCard from '../components/cards/ProjectCard.astro';
-import { getProjects } from '../lib/content';
+import { getProjects, isHttpUrl } from '../lib/content';
 import { getHalaman, getSettings } from '../lib/site';
 import type { Bahasa } from '../lib/i18n';
 
@@ -19,6 +20,22 @@ const [settings, halaman, items] = await Promise.all([
 ]);
 const { ui } = settings;
 const hal = halaman.proyek;
+
+const denganGambar = items.flatMap((project) => {
+  const { data } = project;
+  const gambarPenuh =
+    isHttpUrl(data.url) && /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(data.url.trim());
+  if (!data.image || !gambarPenuh) return [];
+  return [
+    {
+      id: project.id,
+      judul: data.title,
+      tahun: data.year,
+      gambar: data.url,
+      alt: data.imageAlt || data.title,
+    },
+  ];
+});
 ---
 
 <BaseLayout title={hal.eyebrow} description={hal.description}>
@@ -30,13 +47,102 @@ const hal = halaman.proyek;
         items.length === 0 ? (
           <EmptyState title={hal.eyebrow} message={ui.emptyDefault} icon="code" />
         ) : (
-          <div class="grid-3">
-            {items.map((project) => (
-              <ProjectCard project={project} ui={ui} />
-            ))}
-          </div>
+          <>
+            <div class="grid-3">
+              {items.map((project) => (
+                <ProjectCard project={project} ui={ui} />
+              ))}
+            </div>
+
+            {denganGambar.length > 0 && (
+              <>
+                <dialog
+                  id="project-dialog"
+                  class="lightbox"
+                  aria-labelledby="project-dialog-title"
+                >
+                  <div class="lightbox__bar">
+                    <p class="lightbox__title" id="project-dialog-title"></p>
+                    <button type="button" class="icon-btn" data-project-close aria-label={ui.closeDialog}>
+                      <Icon name="close" size={20} />
+                    </button>
+                  </div>
+                  <div class="lightbox__body" data-project-body></div>
+                </dialog>
+
+                {denganGambar.map((item) => (
+                  <template data-project-template={item.id}>
+                    <div class="lightbox__media lightbox__media--project">
+                      <img
+                        class="lightbox__img"
+                        src={item.gambar}
+                        alt={item.alt}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                    <div class="lightbox__meta">
+                      <strong>{item.judul}</strong>
+                      <span>{item.tahun}</span>
+                    </div>
+                  </template>
+                ))}
+              </>
+            )}
+          </>
         )
       }
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var dialog = document.getElementById('project-dialog');
+    if (!dialog || typeof dialog.showModal !== 'function') return;
+
+    var isi = dialog.querySelector('[data-project-body]');
+    var judul = dialog.querySelector('#project-dialog-title');
+    var tombolTutup = dialog.querySelector('[data-project-close]');
+    var pemicu = Array.prototype.slice.call(document.querySelectorAll('[data-project-open]'));
+
+    // Saat JavaScript aktif, tombol membuka lightbox (bukan tab baru).
+    pemicu.forEach(function (tautan) {
+      if (tautan.dataset.labelModal) tautan.setAttribute('aria-label', tautan.dataset.labelModal);
+    });
+
+    document.addEventListener('click', function (e) {
+      var tautan = e.target.closest ? e.target.closest('[data-project-open]') : null;
+      if (!tautan) return;
+      // Biarkan klik tengah / Ctrl+klik membuka gambar di tab baru seperti tautan biasa.
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+
+      var id = tautan.getAttribute('data-project-open') || '';
+      var aman = window.CSS && CSS.escape ? CSS.escape(id) : id.replace(/"/g, '\\"');
+      var templat = document.querySelector('template[data-project-template="' + aman + '"]');
+      if (!templat) return;
+
+      e.preventDefault();
+      isi.replaceChildren(templat.content.cloneNode(true));
+      if (judul) judul.textContent = tautan.getAttribute('data-project-title') || '';
+      dialog.showModal();
+      document.documentElement.classList.add('modal-open');
+    });
+
+    if (tombolTutup) {
+      tombolTutup.addEventListener('click', function () {
+        dialog.close();
+      });
+    }
+
+    // Klik di area gelap di luar kotak dialog menutup lightbox.
+    dialog.addEventListener('click', function (e) {
+      if (e.target === dialog) dialog.close();
+    });
+
+    dialog.addEventListener('close', function () {
+      document.documentElement.classList.remove('modal-open');
+      if (isi) isi.replaceChildren();
+    });
+  })();
+</script>

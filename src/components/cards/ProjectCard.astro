@@ -12,6 +12,8 @@ interface Props {
 const { project, ui } = Astro.props;
 const { data } = project;
 const altGambar = data.imageAlt || data.title;
+const urlGambar = isHttpUrl(data.url) && /\.(png|jpe?g|webp|gif|avif|svg)(\?.*)?$/i.test(data.url.trim());
+const labelModal = `${ui.projectVisit}: ${data.title}`;
 ---
 
 <article class="card project-card">
@@ -58,9 +60,12 @@ const altGambar = data.imageAlt || data.title;
               href={data.url}
               target="_blank"
               rel="noopener noreferrer"
+              data-project-open={urlGambar ? project.id : undefined}
+              data-project-title={urlGambar ? data.title : undefined}
+              data-label-modal={urlGambar ? labelModal : undefined}
             >
               <span>{ui.projectVisit}</span>
-              <Icon name="external" size={15} />
+              <Icon name={urlGambar ? 'maximize' : 'external'} size={15} />
               <span class="sr-only">({ui.newTab})</span>
             </a>
           )}
