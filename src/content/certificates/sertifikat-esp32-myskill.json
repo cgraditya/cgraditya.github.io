@@ -1,0 +1,15 @@
+{
+  "title": "Sertifikat Microcontroller (ESP32)",
+  "issuer": "MySkill",
+  "date": "2026-07-08",
+  "image": "../../assets/uploads/sertifikat-esp32-myskill.jpg",
+  "imageAlt": "Sertifikat Certificate of Skill Specialization MySkill untuk Microcontroller (ESP32), Learning Path Internet of Things",
+  "credentialId": "MS-20260708-lufJhjmpBm2TTRPlppWS",
+  "featured": false,
+  "draft": false,
+  "en": {
+    "title": "Microcontroller (ESP32) Certificate",
+    "issuer": "MySkill",
+    "imageAlt": "MySkill Certificate of Skill Specialization for Microcontroller (ESP32), Internet of Things Learning Path"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Sertifikat Peserta NOEC 3.0 — Fisika (Intermediate Level)",
+  "issuer": "PT. Kompetisi Online Prestasi Nusantara",
+  "date": "2026-09-30",
+  "image": "../../assets/uploads/sertifikat-noec-3-0-fisika.jpg",
+  "imageAlt": "Sertifikat kepesertaan NOEC 3.0 bidang Fisika (Intermediate Level) dengan predikat nilai A+",
+  "credentialId": "2026/KOPN/SP-25/03.09.4800",
+  "featured": false,
+  "draft": false,
+  "en": {
+    "title": "NOEC 3.0 Participant Certificate — Physics (Intermediate Level)",
+    "issuer": "PT. Kompetisi Online Prestasi Nusantara",
+    "imageAlt": "NOEC 3.0 Physics (Intermediate Level) certificate of participation with an A+ grade"
+  }
+}
