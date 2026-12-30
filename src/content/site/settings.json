@@ -25,18 +25,6 @@
   ],
   "socials": [
     {
-      "label": "Instagram",
-      "url": "https://www.instagram.com/cgraditya/",
-      "icon": "instagram",
-      "handle": "@cgraditya"
-    },
-    {
-      "label": "TikTok",
-      "url": "https://www.tiktok.com/@cgraditya",
-      "icon": "tiktok",
-      "handle": "@cgraditya"
-    },
-    {
       "label": "GitHub",
       "url": "https://github.com/cgraditya",
       "icon": "github",

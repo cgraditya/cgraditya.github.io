@@ -11,8 +11,8 @@
       "Website ini saya jadikan tempat mendokumentasikan proses belajar tersebut. Ke depannya, saya ingin membuat proyek-proyek kecil yang menggabungkan perangkat lunak dan perangkat keras, misalnya simulasi rangkaian digital dengan HDL atau eksperimen sensor menggunakan Arduino/ESP32. Perjalanan ini masih panjang, dan saya ingin menjalaninya langkah demi langkah."
     ],
     "photo": "../../assets/uploads/foto-tentang.jpg",
-    "photoAlt": "Foto ilustrasi meja belajar berwarna",
-    "photoCaption": "Foto ilustrasi."
+    "photoAlt": "Meja belajar berwarna",
+    "photoCaption": ""
   },
   "interests": {
     "eyebrow": "Minat & cita-cita",
@@ -56,16 +56,6 @@
         "period": "2026 — Sekarang",
         "title": "Kelas 10 SMA",
         "description": "Mulai mendokumentasikan proses belajar di website pribadi ini."
-      },
-      {
-        "period": "2025",
-        "title": "Mulai belajar desain & web",
-        "description": "Mencoba membuat karya pertama dan mengenal dasar HTML, CSS, serta desain."
-      },
-      {
-        "period": "2024",
-        "title": "Lulus SMP",
-        "description": "Momen kelulusan dan awal perjalanan di jenjang SMA."
       }
     ]
   }
