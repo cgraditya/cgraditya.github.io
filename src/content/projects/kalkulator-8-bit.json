@@ -1,0 +1,22 @@
+{
+  "title": "Kalkulator 8-Bit",
+  "description": "Rangkaian kalkulator 8-bit di Logisim-evolution untuk menjumlahkan dan mengurangkan dua bilangan 8-bit. Disusun dari delapan full adder ripple-carry dan gerbang XOR untuk mode pengurangan, dengan input serta hasil dalam bilangan desimal.",
+  "url": "https://github.com/cgraditya/cgraditya.github.io/blob/main/public/proyek/kalkulator-8-bit.circ",
+  "tags": [
+    "Logisim",
+    "Logic gate",
+    "Rangkaian digital"
+  ],
+  "year": 2026,
+  "featured": false,
+  "draft": false,
+  "en": {
+    "title": "8-Bit Calculator",
+    "description": "An 8-bit calculator circuit in Logisim-evolution that adds and subtracts two 8-bit numbers. Built from eight ripple-carry full adders and XOR gates for subtraction mode, with decimal inputs and output.",
+    "tags": [
+      "Logisim",
+      "Logic gates",
+      "Digital circuit"
+    ]
+  }
+}
